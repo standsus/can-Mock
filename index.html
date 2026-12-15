@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+　<meta name="google-site-verification" content="6p2tQILFxxryufmzS_5O_oz0EuHRei-hOewsM4F85to" />
+　<meta name="msvalidate.01" content="7E5AE78AD2D57E0D0FCF206BA41A506E" />
+    <title>株式会社キャン </title>
+　<link rel="icon" href="./image/logo.png">
+    <link rel="apple-touch-icon" href="./image/logo.png">
+    <meta name="description" content="株式会社キャン（キャンビレッジ開発）の公式サイト。「綺麗」をコンセプトに、不動産売買、古民家再生、美容、中古車販売、キッチンカー事業などを通じて地域活性化を目指します。">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-orange': '#E86C4F',
+                        'brand-green': '#4A7c59',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+        }
+        .font-serif {
+            font-family: 'Noto Serif JP', serif;
+        }
+        .hero-bg {
+            background-color: #f7fafc;
+            background-image: url('./image/top-bg.png'); 
+            background-size: cover;
+            background-position: center;
+        }
+        .hero-overlay {
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.8));
+            backdrop-filter: blur(1px);
+        }
+        
+        html { scroll-behavior: smooth; }
+        
+        /* アクティブなナビゲーションリンクのスタイル */
+        .nav-link.active {
+            color: #E86C4F;
+            font-weight: 700;
+        }
+
+        /* --- アニメーション用CSS --- */
+        
+        /* 初期状態：少し下にずらして透明にする */
+        .js-fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        /* 表示状態：元の位置に戻して不透明にする */
+        .js-fade-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 順番に表示させるための遅延設定 */
+        .delay-100 { transition-delay: 0.1s; }
+        .delay-200 { transition-delay: 0.2s; }
+        .delay-300 { transition-delay: 0.3s; }
+
+        /* ヘッダーのスクロール時の変化 */
+        header.scrolled {
+            padding-top: 0.5rem; 
+            padding-bottom: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        /* トランジション設定 */
+        header, header > div {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+
+    <header class="bg-white/95 backdrop-blur-sm shadow-sm fixed w-full z-50 transition-all duration-300 h-20 flex items-center">
+        <div class="w-full max-w-[1920px] mx-auto px-4 lg:px-10 h-20 flex items-center justify-between relative transition-all duration-300">
+            
+            <a href="#" class="flex items-center group flex-shrink-0 mr-4" onclick="window.scrollTo(0,0)">
+                 <img src="./image/logo.png" 
+                     alt="株式会社キャン キャンビレッジ開発" 
+                     class="h-14 w-auto object-contain group-hover:opacity-80 transition">
+
+                <span class="ml-3 text-lg font-bold text-gray-800 group-hover:opacity-80 transition">
+                    株式会社キャン
+                </span>
+        </a>
+
+            <nav class="hidden lg:flex flex-1 justify-center items-center space-x-8 text-sm font-medium text-gray-600 whitespace-nowrap">
+                <a href="#home" class="nav-link hover:text-brand-orange transition duration-300">ホーム</a>
+                <a href="#philosophy" class="nav-link hover:text-brand-orange transition duration-300">理念・メッセージ</a>
+                <a href="#real-estate" class="nav-link hover:text-brand-orange transition duration-300">不動産事業</a>
+                <a href="#other-works" class="nav-link hover:text-brand-orange transition duration-300">その他の事業</a>
+                <a href="#company" class="nav-link hover:text-brand-orange transition duration-300">会社概要</a>
+            </nav>
+
+            <div class="hidden lg:flex items-center space-x-5 flex-shrink-0 ml-4">
+                <div class="flex flex-col items-end">
+                    <span class="text-[10px] text-gray-500 font-bold tracking-widest">受付 10:00-17:00</span>
+                    <a href="tel:0249548325" class="flex items-center text-gray-800 hover:text-brand-orange font-bold text-xl leading-none transition duration-300 group">
+                        <i data-lucide="phone" class="w-5 h-5 mr-1 group-hover:text-brand-orange transition duration-300"></i>
+                        024-954-8325
+                    </a>
+                </div>
+                <a href="#contact" class="bg-brand-orange text-white px-6 py-2.5 rounded-full text-sm font-bold hover:bg-orange-600 transition shadow-md flex items-center whitespace-nowrap">
+                    <i data-lucide="mail" class="w-4 h-4 mr-2"></i>
+                    お問い合わせ
+                </a>
+            </div>
+
+            <button class="lg:hidden text-gray-700 p-2 hover:bg-gray-100 rounded-md transition" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                <i data-lucide="menu" class="w-7 h-7"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 absolute top-full left-0 w-full shadow-xl z-40">
+            <div class="container mx-auto px-4 py-6 flex flex-col space-y-4">
+                <a href="#home" class="block py-3 hover:text-brand-orange border-b border-gray-100 font-bold text-gray-700" onclick="document.getElementById('mobile-menu').classList.add('hidden')">ホーム</a>
+                <a href="#philosophy" class="block py-3 hover:text-brand-orange border-b border-gray-100 font-bold text-gray-700" onclick="document.getElementById('mobile-menu').classList.add('hidden')">理念・メッセージ</a>
+                <a href="#real-estate" class="block py-3 hover:text-brand-orange border-b border-gray-100 font-bold text-gray-700" onclick="document.getElementById('mobile-menu').classList.add('hidden')">不動産事業</a>
+                <a href="#other-works" class="block py-3 hover:text-brand-orange border-b border-gray-100 font-bold text-gray-700" onclick="document.getElementById('mobile-menu').classList.add('hidden')">その他の事業</a>
+                <a href="#company" class="block py-3 hover:text-brand-orange mb-4 font-bold text-gray-700" onclick="document.getElementById('mobile-menu').classList.add('hidden')">会社概要</a>
+                
+                <div class="bg-gray-50 p-4 rounded-xl">
+                    <p class="text-center text-xs text-gray-500 mb-2">受付時間 10:00-17:00</p>
+                    <div class="grid grid-cols-2 gap-3">
+                        <a href="tel:0249548325" class="flex items-center justify-center bg-white border border-gray-200 py-3 rounded-lg text-gray-800 font-bold hover:bg-gray-100 shadow-sm hover:text-brand-orange transition">
+                            <i data-lucide="phone" class="w-4 h-4 mr-2 text-brand-orange"></i> 電話
+                        </a>
+                        <a href="#contact" class="flex items-center justify-center bg-brand-orange text-white py-3 rounded-lg font-bold hover:bg-orange-600 shadow-md" onclick="document.getElementById('mobile-menu').classList.add('hidden')">
+                            <i data-lucide="mail" class="w-4 h-4 mr-2"></i> メール
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="home" class="hero-bg h-[80vh] min-h-[500px] flex items-center justify-center relative">
+        <div class="absolute inset-0 hero-overlay"></div>
+        <div class="container mx-auto px-4 relative z-10 text-center pt-16 js-fade-up">
+            <div class="inline-block mb-6 px-4 py-1 rounded-full border border-gray-400 bg-white/60 backdrop-blur-sm text-sm font-serif tracking-widest text-gray-700">
+                社訓
+            </div>
+            <h2 class="text-3xl md:text-5xl lg:text-6xl font-serif font-bold text-gray-900 mb-6 md:mb-8 leading-snug tracking-wide">
+                君の憂いに我は泣き<br>
+                我が喜びに君は舞う。
+            </h2>
+            <p class="text-base md:text-xl text-gray-700 font-medium mb-8 md:mb-10 max-w-2xl mx-auto leading-relaxed">
+                「綺麗」から始まる、地域と住まいの新しい価値。<br class="hidden md:inline">
+                私たちは心からの誠実さで、地域の未来を紡ぎます。
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4 px-4 sm:px-0">
+                <a href="#real-estate" class="inline-flex items-center justify-center bg-brand-green text-white text-base md:text-lg font-bold px-8 py-4 rounded-full shadow-lg hover:bg-green-700 transition transform hover:-translate-y-1 w-full sm:w-auto">
+                    不動産事業について
+                    <i data-lucide="arrow-down" class="ml-2 w-5 h-5"></i>
+                </a>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-6 md:bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce text-gray-400">
+            <i data-lucide="chevron-down" class="w-6 h-6 md:w-8 md:h-8"></i>
+        </div>
+    </section>
+
+    <section id="philosophy" class="py-16 md:py-24 bg-white relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-64 h-64 bg-orange-50 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 opacity-60"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-green-50 rounded-full blur-3xl translate-x-1/3 translate-y-1/3 opacity-60"></div>
+
+        <div class="container mx-auto px-4 max-w-5xl relative z-10">
+            <div class="text-center mb-16 md:mb-20 js-fade-up">
+                <span class="text-brand-green font-bold tracking-widest uppercase mb-3 block text-sm">Philosophy</span>
+                <h3 class="text-2xl md:text-3xl font-bold mb-6 text-gray-900">企業理念</h3>
+                <div class="text-xl md:text-3xl font-serif font-bold text-gray-800 leading-normal py-6 md:py-8 border-t border-b border-gray-100 inline-block px-4 md:px-10">
+                    地域に雇用を創出し、<br class="md:hidden">地域を活性化させ<br>
+                    笑顔あふれる地域つくりをする。
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-12 gap-8 md:gap-12 items-start js-fade-up">
+                <div class="md:col-span-4 text-center md:text-left">
+                     <img src="./image/CEO.jpg" alt="CEO" class="w-40 h-40 mx-auto md:w-full md:h-80 md:mx-0 object-cover rounded-2xl shadow-lg mb-6">
+                    <h4 class="text-xl font-bold text-gray-900">代表メッセージ</h4>
+                    <p class="text-gray-500 text-sm mt-1 mb-4">Message from CEO</p>
+                    <div class="h-1 w-20 bg-brand-orange md:mx-0 mx-auto mb-4"></div>
+                    <p class="font-bold text-lg">代表取締役</p>
+                    <p class="text-2xl font-serif mt-1">木原 可生里</p>
+                </div>
+
+                <div class="md:col-span-8 bg-gray-50 p-6 md:p-10 rounded-3xl relative">
+                    <i data-lucide="quote" class="absolute top-6 right-6 md:top-8 md:right-8 text-gray-200 w-12 h-12 md:w-16 md:h-16 fill-current"></i>
+                    
+                    <h5 class="text-xl md:text-2xl font-bold text-gray-800 mb-6 flex items-center pr-12">
+                        <span class="w-1.5 h-6 md:w-2 md:h-8 bg-brand-orange rounded-full mr-3"></span>
+                        「綺麗」を判断基準に。
+                    </h5>
+                    
+                    <div class="space-y-6 text-gray-700 leading-loose text-sm md:text-base">
+                        <p>
+                            私自身が綺麗好きで、普段からお掃除を意識した生活をしています。周りが綺麗であることが、自分自身の重要事項であることに気づきました。<br>
+                            会社設立にあたり、<strong class="text-brand-orange">「綺麗にする」</strong>をコンセプトとし、いかなる場面でも「綺麗かどうか」を全ての判断基準としています。
+                        </p>
+                        <p>
+                            その為にも綺麗な心持ちで業務遂行、並びに社会貢献に繋がる様、スタッフ一丸となり学んでいきます。<br>
+                            またスタッフのライフスタイルを考慮した勤務内容とし、スタッフのやりがいを優先しながら共に成長して参ります。
+                        </p>
+                        <p>
+                            不動産業では、「売買のことなら弊社に任せたい」と言っていただけるような、買い手様・売り手様が最も頼りにしたい不動産会社ナンバーワンを目指します。
+                        </p>
+                        <div class="bg-white p-5 md:p-6 rounded-xl border-l-4 border-brand-green shadow-sm mt-6">
+                            <h6 class="font-bold text-brand-green mb-2 flex items-center"><i data-lucide="home" class="w-4 h-4 mr-2"></i>古民家再生への想い</h6>
+                            <p class="text-xs md:text-sm text-gray-600">
+                                信頼を得て、空き家問題に取り組みます。空き家は単に解体するのではなく、次のオーナー様を見つけ、その地域が更なるオーナー様により生き返りが出来る<strong class="text-gray-800">「古民家再生」</strong>のお手伝いを最優先とします。<br>
+                                先ずは身近な地域から発展して行く様に、やりがいを持って業務に励みます。
+                            </p>
+                        </div>
+                        <p class="font-bold text-gray-800 mt-4 text-right">
+                            常に平等かつ公平な会社経営をしていきます。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="real-estate" class="py-16 md:py-24 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12 md:mb-16 js-fade-up">
+                <span class="text-brand-orange font-bold tracking-widest uppercase mb-2 block text-sm">Real Estate</span>
+                <h3 class="text-2xl md:text-4xl font-bold text-gray-900 mb-4">不動産事業</h3>
+                <p class="text-sm md:text-base text-gray-600 max-w-2xl mx-auto mb-10">
+                    売買・賃貸・管理に対応。中でも<strong class="text-brand-orange">「売買」</strong>に特化し、<br class="hidden md:inline">
+                    お客様の資産と地域の未来を繋ぎます。
+                </p>
+            <a href="https://www.athome.co.jp/ahsd/can.html" target="_blank" class="inline-flex items-center bg-brand-orange text-white font-bold py-3 px-8 rounded-full shadow-md hover:bg-orange-600 transition transform hover:-translate-y-1">
+                    不動産の詳細はこちら
+                    <i data-lucide="external-link" class="ml-2 w-4 h-4"></i>
+                </a>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 md:gap-8 max-w-6xl mx-auto mb-12 md:mb-16">
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm hover:shadow-md transition border-t-4 border-brand-orange js-fade-up">
+                    <div class="w-12 h-12 md:w-14 md:h-14 bg-orange-100 text-brand-orange rounded-full flex items-center justify-center mb-4 md:mb-6">
+                        <i data-lucide="handshake" class="w-6 h-6 md:w-8 md:h-8"></i>
+                    </div>
+                    <h4 class="text-lg md:text-xl font-bold text-gray-900 mb-3">売買・地主様直接取引</h4>
+                    <p class="text-sm md:text-base text-gray-600 leading-relaxed">
+                        弊社の最大の強みは、<strong class="text-gray-800 underline decoration-brand-orange/30 decoration-4">地主様との直接取引による物件を多数取り扱っている</strong>ことです。市場に出回る前の貴重な情報も含め、信頼できる物件をご紹介いたします。
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm hover:shadow-md transition border-t-4 border-brand-green js-fade-up delay-100">
+                    <div class="w-12 h-12 md:w-14 md:h-14 bg-green-100 text-brand-green rounded-full flex items-center justify-center mb-4 md:mb-6">
+                        <i data-lucide="home" class="w-6 h-6 md:w-8 md:h-8"></i>
+                    </div>
+                    <h4 class="text-lg md:text-xl font-bold text-gray-900 mb-3">古民家再生・空き家活用</h4>
+                    <p class="text-sm md:text-base text-gray-600 leading-relaxed">
+                        解体ありきではなく、「建物を生かす」提案を最優先に。次のオーナー様への架け橋となり、建物と地域に新たな命を吹き込みます。
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm hover:shadow-md transition border-t-4 border-blue-500 js-fade-up delay-200">
+                    <div class="w-12 h-12 md:w-14 md:h-14 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mb-4 md:mb-6">
+                        <i data-lucide="users" class="w-6 h-6 md:w-8 md:h-8"></i>
+                    </div>
+                    <h4 class="text-lg md:text-xl font-bold text-gray-900 mb-3">地域密着の信頼関係</h4>
+                    <p class="text-sm md:text-base text-gray-600 leading-relaxed">
+                        「買い手や売り手が頼りにしたい不動産会社No.1」を目指し、お客様の憂いに寄り添い、共に喜びを分かち合うパートナーとして活動しています。
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-white max-w-4xl mx-auto rounded-2xl overflow-hidden shadow-lg flex flex-col md:flex-row js-fade-up">
+                <div class="md:w-1/2 relative h-56 md:h-auto">
+                    <img src="./image/canoffice2.jpg" alt="Real Estate Consultation" class="absolute inset-0 w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black/20"></div>
+                </div>
+                <div class="md:w-1/2 p-8 md:p-10 flex flex-col justify-center items-start">
+                    <h4 class="text-xl md:text-2xl font-bold text-gray-900 mb-4">不動産のご相談はこちら</h4>
+                    <a href="https://www.athome.co.jp/ahsd/can.html" target="_blank" class="inline-flex items-center text-brand-orange font-bold text-sm hover:underline mb-3">
+                        <i data-lucide="home" class="w-4 h-4 mr-2"></i> 不動産の詳細はこちらから
+                    </a>
+                    <a href="https://www.instagram.com/kabusikikaisya_can?igsh=eDJiOGJnem1sbTMz&utm_source=qr" target="_blank" class="inline-flex items-center text-brand-orange font-bold text-sm hover:underline mb-6">
+                        <i data-lucide="instagram" class="w-4 h-4 mr-2"></i> 不動産の最新情報をInstagramでチェック
+                    </a>
+                    <p class="text-sm md:text-base text-gray-600 mb-8">
+                        土地・建物の売買、空き家のご相談など、<br>
+                        まずはお気軽にお問い合わせください。
+                    </p>
+                    <div class="flex flex-col w-full gap-3">
+                        <a href="tel:0249548325" class="flex items-center justify-center w-full bg-gray-900 text-white font-bold py-3 rounded-lg hover:bg-gray-800 transition">
+                            <i data-lucide="phone" class="w-4 h-4 mr-2"></i> 024-954-8325
+                        </a>
+                        <a href="#contact" class="flex items-center justify-center w-full bg-white border-2 border-gray-900 text-gray-900 font-bold py-3 rounded-lg hover:bg-gray-50 transition">
+                            <i data-lucide="mail" class="w-4 h-4 mr-2"></i> メールで相談
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="other-works" class="py-16 md:py-24 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12 md:mb-16 js-fade-up">
+                <span class="text-brand-orange font-bold tracking-widest uppercase mb-2 block text-sm">Other Business</span>
+                <h3 class="text-2xl md:text-3xl font-bold text-gray-900">その他の事業</h3>
+                <p class="text-sm md:text-base text-gray-600 mt-4">各事業の活動や最新情報はInstagramをご覧ください</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 md:gap-8 max-w-6xl mx-auto">
+                <div class="group relative bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100 hover:-translate-y-1 transition duration-300 js-fade-up">
+                    <div class="h-40 md:h-48 overflow-hidden">
+                        <img src="./image/biyou3.jpg" alt="Beauty Salon" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="font-bold text-lg md:text-xl text-gray-900">美容業</h4>
+                            <i data-lucide="scissors" class="text-pink-400 w-5 h-5"></i>
+                        </div>
+                        <p class="text-xs md:text-sm text-gray-500 mb-4 border-b border-gray-100 pb-4">地域の皆様を「綺麗」にするヘアカラーサロン運営。</p>
+                        
+                        <div class="flex flex-col space-y-3">
+                            <a href="https://www.instagram.com/atelier_rak2?igsh=cHAyNWFhN251azE1&utm_source=qr" class="inline-flex items-center text-brand-orange font-bold text-sm hover:underline">
+                                <i data-lucide="instagram" class="w-4 h-4 mr-2"></i> Instagramをチェック
+                            </a>
+                            <a href="http://atelier-rak2.com/" target="_blank" class="inline-flex items-center text-brand-green font-bold text-sm hover:underline">
+                                <i data-lucide="globe" class="w-4 h-4 mr-2"></i> Webサイトはこちら
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group relative bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100 hover:-translate-y-1 transition duration-300 js-fade-up delay-100">
+                    <div class="h-40 md:h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1550355291-bbee04a92027?q=80&w=2072&auto=format&fit=crop" alt="Used Car" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="font-bold text-lg md:text-xl text-gray-900">中古車買取販売</h4>
+                            <i data-lucide="car" class="text-blue-500 w-5 h-5"></i>
+                        </div>
+                        <p class="text-xs md:text-sm text-gray-500 mb-4 border-b border-gray-100 pb-4">信頼できる中古車の買取・販売。古物商許可取得。</p>
+                        <a href="https://www.instagram.com/can_can_0731/?igsh=NDRvY3I5NnZjMTNy&utm_source=qr#" class="inline-flex items-center text-brand-orange font-bold text-sm hover:underline">
+                            <i data-lucide="instagram" class="w-4 h-4 mr-2"></i> Instagramをチェック
+                        </a>
+                    </div>
+                </div>
+
+                <div class="group relative bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100 hover:-translate-y-1 transition duration-300 js-fade-up delay-200">
+                    <div class="h-40 md:h-48 overflow-hidden">
+                        <img src="./image/kitchencar.jpg" alt="Kitchen Car" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="font-bold text-lg md:text-xl text-gray-900">キッチンカー事業</h4>
+                            <i data-lucide="coffee" class="text-yellow-600 w-5 h-5"></i>
+                        </div>
+                        <p class="text-xs md:text-sm text-gray-500 mb-4 border-b border-gray-100 pb-4">地域を巡る移動販売で、美味しい食事と笑顔をお届け。</p>
+                        <a href="https://www.instagram.com/can_can_0731/?igsh=NDRvY3I5NnZjMTNy&utm_source=qr#" class="inline-flex items-center text-brand-orange font-bold text-sm hover:underline">
+                            <i data-lucide="instagram" class="w-4 h-4 mr-2"></i> Instagramをチェック
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="company" class="py-16 md:py-24 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12 js-fade-up">
+                <h3 class="text-2xl md:text-3xl font-bold text-gray-900">会社概要</h3>
+            </div>
+
+            <div class="max-w-4xl mx-auto bg-white rounded-lg shadow-sm overflow-hidden border border-gray-200 js-fade-up">
+                <div class="grid md:grid-cols-1">
+                    <dl class="divide-y divide-gray-100">
+                        <div class="grid grid-cols-1 md:grid-cols-3 hover:bg-gray-50 transition p-5 md:p-6">
+                            <dt class="font-bold text-gray-700 mb-1 md:mb-0 text-sm md:text-base">会社名</dt>
+                            <dd class="md:col-span-2 text-gray-800 text-sm md:text-base">
+                                株式会社キャン<br>
+                                <span class="text-xs md:text-sm text-gray-500"></span>
+                            </dd>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 hover:bg-gray-50 transition p-5 md:p-6">
+                            <dt class="font-bold text-gray-700 mb-1 md:mb-0 text-sm md:text-base">所在地</dt>
+                            <dd class="md:col-span-2 text-gray-800 text-sm md:text-base">
+                                〒963-8041福島県郡山市富田東5-263<br>
+                                <a href="https://www.google.com/maps/search/?api=1&query=〒963-8041福島県郡山市富田東5-263" target="_blank" class="text-brand-orange text-xs md:text-sm hover:underline inline-flex items-center mt-2 font-medium bg-orange-50 px-3 py-1 rounded-full">
+                                    <i data-lucide="map" class="w-3 h-3 mr-1"></i> Google Map
+                                </a>
+                            </dd>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 hover:bg-gray-50 transition p-5 md:p-6">
+                            <dt class="font-bold text-gray-700 mb-1 md:mb-0 text-sm md:text-base">代表者</dt>
+                            <dd class="md:col-span-2 text-gray-800 text-sm md:text-base">代表取締役　木原 可生里</dd>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 hover:bg-gray-50 transition p-5 md:p-6">
+                            <dt class="font-bold text-gray-700 mb-1 md:mb-0 text-sm md:text-base">連絡先</dt>
+                            <dd class="md:col-span-2 text-gray-800 text-sm md:text-base">
+                                <div class="flex flex-col space-y-2">
+                                    <a href="tel:0249548325" class="flex items-center hover:text-brand-orange">
+                                        <i data-lucide="phone" class="w-4 h-4 mr-2 text-gray-400"></i> 024-954-8325
+                                    </a>
+                                    <a href="mailto:can.20250515@gmail.com" class="flex items-center hover:text-brand-orange">
+                                        <i data-lucide="mail" class="w-4 h-4 mr-2 text-gray-400"></i> can.20250515@gmail.com
+                                    </a>
+                                </div>
+                            </dd>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 hover:bg-gray-50 transition p-5 md:p-6">
+                            <dt class="font-bold text-gray-700 mb-1 md:mb-0 text-sm md:text-base">設立</dt>
+                            <dd class="md:col-span-2 text-gray-800 text-sm md:text-base">平成30年（2018年）2月6日</dd>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 hover:bg-gray-50 transition p-5 md:p-6">
+                            <dt class="font-bold text-gray-700 mb-1 md:mb-0 text-sm md:text-base">資本金・従業員数</dt>
+                            <dd class="md:col-span-2 text-gray-800 text-sm md:text-base">200万円 / 3名</dd>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 hover:bg-gray-50 transition p-5 md:p-6">
+                            <dt class="font-bold text-gray-700 mb-1 md:mb-0 text-sm md:text-base">事業内容</dt>
+                            <dd class="md:col-span-2 text-gray-800 text-sm md:text-base">
+                                不動産売買・賃貸・管理<br>
+                                美容業、中古車買取販売業、キッチンカー事業
+                            </dd>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 hover:bg-gray-50 transition p-5 md:p-6">
+                            <dt class="font-bold text-gray-700 mb-1 md:mb-0 text-sm md:text-base">資格・許認可</dt>
+                            <dd class="md:col-span-2 text-gray-800 text-sm md:text-base">
+                                <ul class="list-none space-y-1">
+                                    <li class="flex items-center"><span class="w-1.5 h-1.5 bg-gray-400 rounded-full mr-2"></span>建設業経営管理責任者</li>
+                                    <li class="flex items-center"><span class="w-1.5 h-1.5 bg-gray-400 rounded-full mr-2"></span>宅地建物取引業免許証</li>
+                                    <li class="flex items-center"><span class="w-1.5 h-1.5 bg-gray-400 rounded-full mr-2"></span>自動車商古物商許可</li>
+                                    <li class="flex items-center"><span class="w-1.5 h-1.5 bg-gray-400 rounded-full mr-2"></span>美容師免許</li>
+                                    <li class="flex items-center"><span class="w-1.5 h-1.5 bg-gray-400 rounded-full mr-2"></span>美容管理免許</li>
+                                </ul>
+                            </dd>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 hover:bg-gray-50 transition p-5 md:p-6">
+                            <dt class="font-bold text-gray-700 mb-1 md:mb-0 text-sm md:text-base">沿革</dt>
+                            <dd class="md:col-span-2 text-gray-800 text-sm md:text-base">
+                                <div class="flex items-start">
+                                    <span class="font-bold text-gray-500 w-24 flex-shrink-0">2025.07.31</span>
+                                    <span>不動産業 キャンビレッジ開発 営業開始</span>
+                                </div>
+                            </dd>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 hover:bg-gray-50 transition p-5 md:p-6">
+                            <dt class="font-bold text-gray-700 mb-1 md:mb-0 text-sm md:text-base">営業時間</dt>
+                            <dd class="md:col-span-2 text-gray-800 text-sm md:text-base">10:00 - 17:00</dd>
+                        </div>
+                    </dl>
+                </div>
+            </div>
+
+            <div class="max-w-4xl mx-auto mt-8 p-4 bg-[#fae5e1] rounded-xl shadow-md js-fade-up">
+                <a href="https://www.google.com/maps/search/?api=1&query=〒963-8041福島県郡山市富田東5-263" target="_blank" class="block w-full h-64 md:h-80 bg-gray-200 rounded-lg overflow-hidden relative group">
+                    <img src="https://maps.googleapis.com/maps/api/staticmap?center=37.4116,140.3547&zoom=15&size=800x400&markers=color:red%7C37.4116,140.3547&key=YOUR_API_KEY_HERE" 
+                          alt="Map Preview" 
+                          class="w-full h-full object-cover opacity-60 group-hover:opacity-70 transition"
+                          onerror="this.src='https://images.unsplash.com/photo-1569336415962-a4bd9f69cd83?q=80&w=2062&auto=format&fit=crop'">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <span class="bg-white px-6 py-3 rounded-full shadow-lg font-bold text-gray-800 group-hover:bg-brand-orange group-hover:text-white transition flex items-center">
+                            <i data-lucide="map-pin" class="w-4 h-4 mr-2"></i> Google Mapで開く
+                        </span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-16 md:py-24 bg-white relative">
+        <div class="container mx-auto px-4 max-w-3xl js-fade-up">
+            <div class="text-center mb-12">
+                <span class="text-brand-orange font-bold tracking-widest uppercase mb-2 block text-sm">Contact</span>
+                <h3 class="text-2xl md:text-3xl font-bold text-gray-900">お問い合わせ</h3>
+                <p class="text-gray-600 mt-4">
+                    不動産のご相談や、その他事業に関するお問い合わせはこちらから。<br>
+                    以下のフォームに入力し、送信ボタンを押してください。
+                </p>
+            </div>
+
+            <form id="contactForm" class="bg-gray-50 p-8 md:p-10 rounded-2xl shadow-sm border border-gray-100">
+                <div class="space-y-6">
+                    <div>
+                        <label for="name" class="block text-sm font-bold text-gray-700 mb-2">お名前 <span class="text-red-500">*</span></label>
+                        <input type="text" id="name" name="name" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none transition" placeholder="山田 太郎">
+                    </div>
+
+                    <div>
+                        <label for="email" class="block text-sm font-bold text-gray-700 mb-2">メールアドレス <span class="text-red-500">*</span></label>
+                        <input type="email" id="email" name="email" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none transition" placeholder="example@email.com">
+                    </div>
+
+                    <div>
+                        <label for="phone" class="block text-sm font-bold text-gray-700 mb-2">電話番号</label>
+                        <input type="tel" id="phone" name="phone" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none transition" placeholder="090-1234-5678">
+                    </div>
+
+                    <div>
+                        <label for="message" class="block text-sm font-bold text-gray-700 mb-2">お問い合わせ内容 <span class="text-red-500">*</span></label>
+                        <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none transition" placeholder="ご用件をご記入ください"></textarea>
+                    </div>
+
+                    <div class="text-center pt-4">
+                        <button type="submit" id="submitBtn" class="w-full md:w-auto bg-brand-orange text-white font-bold py-4 px-12 rounded-full shadow-lg hover:bg-orange-600 transition transform hover:-translate-y-1 flex items-center justify-center mx-auto disabled:opacity-50 disabled:cursor-not-allowed">
+                            <i data-lucide="send" class="w-5 h-5 mr-2"></i>
+                            <span id="btnText">送信する</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <script>
+        // ▼▼▼ ここにコピーしたウェブアプリURLを貼り付けてください ▼▼▼
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwhBy-9SRjHGSsJbz9XZJw-rGl_wdM-ysByZfdOLl_Qc4BXYmMEuBJsZ9SOD3x4rXn9/exec'; 
+
+        const form = document.getElementById('contactForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const btnText = document.getElementById('btnText');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault(); // 画面遷移を止める
+
+            // ボタンを送信中状態にする
+            submitBtn.disabled = true;
+            btnText.textContent = '送信中...';
+
+            // フォームデータを取得
+            const formData = new FormData(form);
+
+            // GASへ送信
+            fetch(SCRIPT_URL, {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => {
+                // 送信完了時の処理
+                alert('お問い合わせありがとうございます。\n送信が完了しました。');
+                form.reset(); // 入力欄を空にする
+            })
+            .catch(error => {
+                // エラー時の処理
+                console.error('Error:', error);
+                alert('送信に失敗しました。\n時間を置いて再度お試しいただくか、お電話にてご連絡ください。');
+            })
+            .finally(() => {
+                // ボタンを元の状態に戻す
+                submitBtn.disabled = false;
+                btnText.textContent = '送信する';
+            });
+        });
+    </script>
+
+    <footer class="bg-gray-900 text-white pt-12 md:pt-16 pb-8 border-t-4 border-brand-orange">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <div class="lg:col-span-2">
+                    <h2 class="text-2xl md:text-3xl font-bold mb-4 flex items-center">
+                        <span class="text-brand-orange mr-2">Can</span> 株式会社キャン
+                    </h2>
+                    <p class="text-gray-400 text-sm mb-6">キャンビレッジ開発</p>
+                    <p class="text-gray-400 leading-relaxed mb-6 max-w-md text-sm md:text-base">
+                        地域に雇用を創出し、笑顔あふれる地域づくりを。<br>
+                        「綺麗」を基準に、不動産・美容・飲食・自動車など多角的に事業を展開しています。
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="https://www.instagram.com/can_can_0731/?igsh=NDRvY3I5NnZjMTNy&utm_source=qr#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-brand-orange transition text-white">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="mailto:can.20250515@gmail.com" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-brand-orange transition text-white">
+                            <i data-lucide="mail" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-bold mb-4 border-b border-gray-700 pb-2">Links</h3>
+                    <ul class="space-y-3 text-gray-400 text-sm md:text-base">
+                        <li><a href="#home" class="hover:text-brand-orange transition">ホーム</a></li>
+                        <li><a href="#philosophy" class="hover:text-brand-orange transition">理念・代表メッセージ</a></li>
+                        <li><a href="#real-estate" class="hover:text-brand-orange transition">不動産事業</a></li>
+                        <li><a href="#other-works" class="hover:text-brand-orange transition">その他の事業</a></li>
+                        <li><a href="#company" class="hover:text-brand-orange transition">会社概要</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-bold mb-4 border-b border-gray-700 pb-2">Contact</h3>
+                    <ul class="space-y-4 text-gray-400 text-sm md:text-base">
+                        <li class="flex items-start">
+                            <i data-lucide="map-pin" class="w-5 h-5 mr-3 text-brand-orange flex-shrink-0 mt-0.5"></i>
+                            <span>〒963-8041<br>福島県郡山市富田東5-263</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-lucide="phone" class="w-5 h-5 mr-3 text-brand-orange flex-shrink-0"></i>
+                            <a href="tel:0249548325" class="hover:text-white transition">024-954-8325</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-lucide="clock" class="w-5 h-5 mr-3 text-brand-orange flex-shrink-0"></i>
+                            <span>10:00 - 17:00</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 text-center md:text-left">
+                <div class="flex flex-wrap gap-2 md:gap-4 mb-4 md:mb-0 justify-center">
+                    <span>建設業経営管理責任者</span>
+                    <span class="hidden md:inline">|</span>
+                    <span>宅地建物取引業免許証</span>
+                    <span class="hidden md:inline">|</span>
+                    <span>自動車商古物商許可</span>
+                    <span class="hidden md:inline">|</span>
+                    <span>美容師免許</span>
+                    <span class="hidden md:inline">|</span>
+                    <span>美容管理免許</span>
+                </div>
+                <p>© 2025 Can Co., Ltd. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // アイコンの初期化
+        lucide.createIcons();
+
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            /* -----------------------------------------------
+               1. スクロール連動フェードイン (Intersection Observer)
+            ----------------------------------------------- */
+            const fadeElements = document.querySelectorAll('.js-fade-up');
+
+            const fadeObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // 画面に入ったらクラスを付与して表示させる
+                        entry.target.classList.add('is-visible');
+                        // 一度表示したら監視をやめる（行ったり来たりで消えないようにする）
+                        fadeObserver.unobserve(entry.target);
+                    }
+                });
+            }, {
+                root: null,
+                rootMargin: '0px 0px -100px 0px', // 画面の下から100px入ったところで発火
+                threshold: 0
+            });
+
+            fadeElements.forEach(el => fadeObserver.observe(el));
+
+
+            /* -----------------------------------------------
+               2. ヘッダーのスクロール時の伸縮
+            ----------------------------------------------- */
+            const header = document.querySelector('header');
+            const headerContainer = header.querySelector('div'); // 中のコンテナ
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    // スクロール時：ヘッダーを少し縮める
+                    header.classList.add('scrolled');
+                    header.classList.replace('h-20', 'h-16'); // ヘッダー全体の高さ
+                    headerContainer.classList.replace('h-20', 'h-16'); // コンテナの高さ
+                } else {
+                    // トップへ戻った時：元に戻す
+                    header.classList.remove('scrolled');
+                    header.classList.replace('h-16', 'h-20');
+                    headerContainer.classList.replace('h-16', 'h-20');
+                }
+            });
+
+
+            /* -----------------------------------------------
+               3. ナビゲーションのハイライト機能
+            ----------------------------------------------- */
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            // クリック時のスムーズスクロール補正
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // スクロール位置に応じたメニューのアクティブ化
+            const navObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${id}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, {
+                rootMargin: '-50% 0px -50% 0px' // 画面の中央に来たセクションを判定
+            });
+
+            sections.forEach(section => navObserver.observe(section));
+        });
+    </script>
+</body>
+</html>
