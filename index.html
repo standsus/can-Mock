@@ -82,6 +82,21 @@
         header, header > div {
             transition: all 0.3s ease;
         }
+
+        /* お知らせリスト切り替えアニメーション */
+        @keyframes newsFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .news-item-animate {
+            animation: newsFadeIn 0.28s ease-out forwards;
+        }
     </style>
 </head>
 <body class="bg-white text-gray-800 antialiased">
@@ -101,6 +116,7 @@
 
             <nav class="hidden lg:flex flex-1 justify-center items-center space-x-8 text-sm font-medium text-gray-600 whitespace-nowrap">
                 <a href="#home" class="nav-link hover:text-brand-orange transition duration-300">ホーム</a>
+                <a href="#news" class="nav-link hover:text-brand-orange transition duration-300">お知らせ</a>
                 <a href="#philosophy" class="nav-link hover:text-brand-orange transition duration-300">理念・メッセージ</a>
                 <a href="#real-estate" class="nav-link hover:text-brand-orange transition duration-300">不動産事業</a>
                 <a href="#other-works" class="nav-link hover:text-brand-orange transition duration-300">その他の事業</a>
@@ -129,6 +145,7 @@
         <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 absolute top-full left-0 w-full shadow-xl z-40">
             <div class="container mx-auto px-4 py-6 flex flex-col space-y-4">
                 <a href="#home" class="block py-3 hover:text-brand-orange border-b border-gray-100 font-bold text-gray-700" onclick="document.getElementById('mobile-menu').classList.add('hidden')">ホーム</a>
+                <a href="#news" class="block py-3 hover:text-brand-orange border-b border-gray-100 font-bold text-gray-700" onclick="document.getElementById('mobile-menu').classList.add('hidden')">お知らせ</a>
                 <a href="#philosophy" class="block py-3 hover:text-brand-orange border-b border-gray-100 font-bold text-gray-700" onclick="document.getElementById('mobile-menu').classList.add('hidden')">理念・メッセージ</a>
                 <a href="#real-estate" class="block py-3 hover:text-brand-orange border-b border-gray-100 font-bold text-gray-700" onclick="document.getElementById('mobile-menu').classList.add('hidden')">不動産事業</a>
                 <a href="#other-works" class="block py-3 hover:text-brand-orange border-b border-gray-100 font-bold text-gray-700" onclick="document.getElementById('mobile-menu').classList.add('hidden')">その他の事業</a>
@@ -173,6 +190,89 @@
         
         <div class="absolute bottom-6 md:bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce text-gray-400">
             <i data-lucide="chevron-down" class="w-6 h-6 md:w-8 md:h-8"></i>
+        </div>
+    </section>
+
+    <section id="news" class="py-16 md:py-24 bg-gray-50">
+        <div class="container mx-auto px-4 max-w-5xl">
+            <div class="text-center mb-10 md:mb-12 js-fade-up">
+                <span class="text-brand-orange font-bold tracking-widest uppercase mb-2 block text-sm">News</span>
+                <h3 class="text-2xl md:text-3xl font-bold text-gray-900">お知らせ</h3>
+                <p class="text-sm md:text-base text-gray-600 mt-3">
+                    新着物件・古民家再生・各事業の最新情報をお届けします
+                </p>
+            </div>
+
+            <!-- タグ検索・絞り込みエリア -->
+            <div class="bg-white p-5 md:p-6 rounded-2xl shadow-sm border border-gray-100 mb-8 js-fade-up">
+                <!-- タグ・キーワード検索ボックス -->
+                <div class="relative mb-5">
+                    <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <input
+                        type="text"
+                        id="newsSearchInput"
+                        placeholder="タグやキーワードで検索（例：不動産、古民家、キッチンカー）"
+                        autocomplete="off"
+                        class="w-full pl-11 pr-10 py-3 rounded-xl border border-gray-200 bg-gray-50/70 focus:bg-white text-sm md:text-base text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none transition"
+                    >
+                    <button
+                        type="button"
+                        id="newsSearchClear"
+                        aria-label="検索をクリア"
+                        class="hidden absolute right-3 top-1/2 -translate-y-1/2 p-1 text-gray-400 hover:text-gray-700 rounded-full hover:bg-gray-100 transition"
+                    >
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- タグボタン一覧 -->
+                <div class="flex flex-col sm:flex-row sm:items-start gap-2.5">
+                    <span class="text-xs font-bold text-gray-500 flex items-center whitespace-nowrap pt-1.5">
+                        <i data-lucide="tag" class="w-3.5 h-3.5 mr-1.5 text-brand-orange"></i>タグで絞り込む：
+                    </span>
+                    <div id="newsTagFilters" class="flex flex-wrap gap-2" role="group" aria-label="お知らせタグ絞り込み">
+                        <!-- JSで動的に描画 -->
+                    </div>
+                </div>
+
+                <!-- 絞り込みステータス表示 -->
+                <div id="newsFilterStatus" class="mt-4 pt-3 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2 text-xs md:text-sm text-gray-500">
+                    <!-- JSで動的に描画 -->
+                </div>
+            </div>
+
+            <!-- お知らせ一覧 -->
+            <div id="newsList" class="bg-white rounded-2xl shadow-sm border border-gray-100 divide-y divide-gray-100 overflow-hidden js-fade-up">
+                <!-- JSで動的に描画 -->
+            </div>
+
+            <!-- 0件時表示 -->
+            <div id="newsEmptyState" class="hidden bg-white rounded-2xl shadow-sm border border-gray-100 p-10 md:p-14 text-center">
+                <div class="w-12 h-12 bg-orange-50 text-brand-orange rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="search-x" class="w-6 h-6"></i>
+                </div>
+                <p class="text-gray-800 font-bold text-base md:text-lg mb-2">該当するお知らせが見つかりませんでした</p>
+                <p class="text-gray-500 text-xs md:text-sm mb-6">検索キーワードや選択中のタグを変更してお試しください。</p>
+                <button
+                    type="button"
+                    id="newsResetEmptyBtn"
+                    class="inline-flex items-center bg-brand-orange text-white text-sm font-bold px-6 py-2.5 rounded-full shadow-sm hover:bg-orange-600 transition"
+                >
+                    <i data-lucide="rotate-ccw" class="w-4 h-4 mr-2"></i>すべてのお知らせを見る
+                </button>
+            </div>
+
+            <!-- もっと見るボタン -->
+            <div id="newsLoadMoreWrap" class="hidden text-center mt-8">
+                <button
+                    type="button"
+                    id="newsLoadMoreBtn"
+                    class="inline-flex items-center bg-white border-2 border-brand-orange text-brand-orange font-bold text-sm md:text-base px-8 py-3 rounded-full hover:bg-brand-orange hover:text-white transition shadow-sm"
+                >
+                    <span>もっと見る</span>
+                    <i data-lucide="chevron-down" class="w-4 h-4 ml-2"></i>
+                </button>
+            </div>
         </div>
     </section>
 
@@ -592,6 +692,7 @@
                     <h3 class="text-lg font-bold mb-4 border-b border-gray-700 pb-2">Links</h3>
                     <ul class="space-y-3 text-gray-400 text-sm md:text-base">
                         <li><a href="#home" class="hover:text-brand-orange transition">ホーム</a></li>
+                        <li><a href="#news" class="hover:text-brand-orange transition">お知らせ</a></li>
                         <li><a href="#philosophy" class="hover:text-brand-orange transition">理念・代表メッセージ</a></li>
                         <li><a href="#real-estate" class="hover:text-brand-orange transition">不動産事業</a></li>
                         <li><a href="#other-works" class="hover:text-brand-orange transition">その他の事業</a></li>
@@ -634,6 +735,47 @@
             </div>
         </div>
     </footer>
+
+    <!-- お知らせ詳細モーダル -->
+    <div
+        id="newsModal"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="newsModalTitle"
+    >
+        <div class="bg-white rounded-3xl shadow-2xl max-w-2xl w-full max-h-[85vh] overflow-hidden flex flex-col">
+            <div class="px-6 md:px-8 pt-6 pb-4 border-b border-gray-100 flex items-start justify-between gap-4">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                        <time id="newsModalDate" class="text-xs md:text-sm font-medium text-gray-500 tabular-nums"></time>
+                        <div id="newsModalTags" class="flex flex-wrap gap-1.5"></div>
+                    </div>
+                    <h4 id="newsModalTitle" class="text-lg md:text-2xl font-bold text-gray-900 leading-snug"></h4>
+                </div>
+                <button
+                    type="button"
+                    id="newsModalCloseIcon"
+                    aria-label="モーダルを閉じる"
+                    class="p-2 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded-full transition flex-shrink-0"
+                >
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="newsModalBody" class="px-6 md:px-8 py-6 overflow-y-auto text-sm md:text-base text-gray-700 leading-loose space-y-4">
+                <!-- JSで動的に描画 -->
+            </div>
+            <div class="px-6 md:px-8 py-4 border-t border-gray-100 bg-gray-50/70 flex justify-end">
+                <button
+                    type="button"
+                    id="newsModalCloseBtn"
+                    class="bg-gray-900 text-white text-sm font-bold px-6 py-2.5 rounded-full hover:bg-gray-800 transition"
+                >
+                    閉じる
+                </button>
+            </div>
+        </div>
+    </div>
 
     <script>
         // アイコンの初期化
@@ -717,6 +859,465 @@
             });
 
             sections.forEach(section => navObserver.observe(section));
+
+
+            /* -----------------------------------------------
+               4. お知らせ機能（WordPress REST API 連携想定モック）
+            ----------------------------------------------- */
+            // 将来 WordPress と接続する際は、下記 NEWS_MOCK_DATA の取得部分を
+            // fetch('https://<WPドメイン>/wp-json/wp/v2/posts?_embed') に差し替えて利用できます。
+            const NEWS_MOCK_DATA = [
+                {
+                    id: 1,
+                    date: '2026-12-10',
+                    title: '年末年始の休業日のお知らせ',
+                    tags: ['お知らせ'],
+                    excerpt: '誠に勝手ながら、2026年12月29日（火）〜2027年1月4日（月）まで年末年始休業とさせていただきます。',
+                    content: [
+                        '平素は格別のご高配を賜り、厚く御礼申し上げます。',
+                        '株式会社キャン（キャンビレッジ開発）では、下記の期間を年末年始休業とさせていただきます。',
+                        '【休業期間】2026年12月29日（火）〜 2027年1月4日（月）',
+                        '休業期間中にいただきましたお問い合わせフォームからのご連絡につきましては、2027年1月5日（火）10:00より順次ご対応いたします。ご不便をおかけいたしますが、何卒よろしくお願い申し上げます。'
+                    ],
+                    isNew: true
+                },
+                {
+                    id: 2,
+                    date: '2026-12-03',
+                    title: '郡山市内の古民家再生・空き家活用のご相談受付を強化しています',
+                    tags: ['不動産', '古民家再生'],
+                    excerpt: '空き家の解体をご検討の前に、建物の良さを生かして次のオーナー様へ繋ぐ再生プランをご提案いたします。',
+                    content: [
+                        '株式会社キャンでは、「空き家を単に解体するのではなく、次のオーナー様へ繋ぎ地域を元気にする」という想いで古民家再生に取り組んでいます。',
+                        'ご実家の空き家や相続された古民家など、「どう活用すればよいか分からない」「まずは査定や活用案だけ聞いてみたい」といった段階からでもお気軽にご相談ください。',
+                        'お電話（024-954-8325）または本サイトのお問い合わせフォームより随時受け付けております。'
+                    ],
+                    isNew: true
+                },
+                {
+                    id: 3,
+                    date: '2026-11-25',
+                    title: '12月のキッチンカー出店スケジュールのご案内（あったかおでん・焼き芋）',
+                    tags: ['キッチンカー'],
+                    excerpt: '寒い季節にぴったりの特製おでん・野菜スープ・焼き芋をご用意して郡山市内各所へ出店いたします。',
+                    content: [
+                        'いつも「Kitchnキャン2」をご利用いただきありがとうございます！',
+                        '12月も地域のイベントや公園を中心に、心も体も温まる特製おでん・野菜スープ・ほくほくの焼き芋をお届けしてまいります。',
+                        '詳しい出店場所・日程・当日のメニュー変更などは公式Instagramにて随時発信しておりますので、ぜひチェックしてお立ち寄りください。'
+                    ],
+                    link: {
+                        label: 'キッチンカーInstagramを見る',
+                        url: 'https://www.instagram.com/can_can_0731/?igsh=NDRvY3I5NnZjMTNy&utm_source=qr#'
+                    },
+                    isNew: false
+                },
+                {
+                    id: 4,
+                    date: '2026-11-18',
+                    title: '地主様直接取引による新着売買物件を公開しました',
+                    tags: ['不動産'],
+                    excerpt: '郡山市エリアの土地・戸建てなど、地主様との直接取引によるおすすめ売買物件情報を更新いたしました。',
+                    content: [
+                        '不動産事業「キャンビレッジ開発」の物件情報を更新いたしました。',
+                        '弊社の強みである地主様との直接取引物件を中心に、住まいづくりや事業用地としてご検討いただける物件をご紹介しております。',
+                        '物件の詳細はアットホーム掲載ページおよび公式Instagramにてご覧いただけます。内見や資金計画のご相談もお気軽にどうぞ。'
+                    ],
+                    link: {
+                        label: 'アットホームで物件一覧を見る',
+                        url: 'https://www.athome.co.jp/ahsd/can.html'
+                    },
+                    isNew: false
+                },
+                {
+                    id: 5,
+                    date: '2026-11-05',
+                    title: 'ヘアカラーサロン「atelier rak2」冬のツヤ髪ケアのご案内',
+                    tags: ['美容'],
+                    excerpt: '乾燥が気になる季節に向けて、髪と頭皮にやさしいヘアカラー＆トリートメントメニューをご案内しております。',
+                    content: [
+                        '地域の皆さまを「綺麗」にするヘアカラーサロン「atelier rak2」からのお知らせです。',
+                        '空気が乾燥しやすい冬の時期に合わせた、うるおいとツヤを保つケアメニューをご用意しております。',
+                        'ご予約方法や店休日、施術スタイルのご紹介はWebサイトおよびInstagramをご覧ください。'
+                    ],
+                    link: {
+                        label: 'atelier rak2 Webサイトを見る',
+                        url: 'http://atelier-rak2.com/'
+                    },
+                    isNew: false
+                },
+                {
+                    id: 6,
+                    date: '2026-10-22',
+                    title: '厳選中古車の入庫情報と無料買取査定のご案内',
+                    tags: ['中古車'],
+                    excerpt: '日常使いに便利な軽自動車・コンパクトカーを中心に状態良好な車両が入庫しました。買取査定も承ります。',
+                    content: [
+                        '中古車買取販売事業では、一台一台丁寧に仕上げた厳選車両をご案内しております。',
+                        'お乗り換えやご不要になったお車の買取査定も無料で承っておりますので、まずはお気軽にご相談ください。',
+                        '最新の入庫車両はInstagramにて随時ご紹介しております。'
+                    ],
+                    isNew: false
+                },
+                {
+                    id: 7,
+                    date: '2026-10-10',
+                    title: '空き家管理・不動産売却の個別無料相談会を開催いたします',
+                    tags: ['不動産', 'お知らせ'],
+                    excerpt: '富田東の物件案内所にて、不動産の売買・空き家活用に関する個別無料相談を随時受け付けております。',
+                    content: [
+                        '「所有している土地や家の売却相場を知りたい」「空き家の管理に困っている」といったお悩みに、丁寧にお応えする個別相談を受け付けております。',
+                        'ご予約のうえご来店いただくとスムーズにご案内可能です。受付時間（10:00〜17:00）内にお電話、またはお問い合わせフォームよりご連絡ください。'
+                    ],
+                    isNew: false
+                },
+                {
+                    id: 8,
+                    date: '2026-09-28',
+                    title: '地域イベントへキッチンカーを出店いたしました',
+                    tags: ['キッチンカー', 'お知らせ'],
+                    excerpt: '先週末に開催された地域イベントへ出店し、多くのお客様にご来店いただきました。誠にありがとうございました。',
+                    content: [
+                        '先週末の地域イベントでは、たくさんの地域の皆さまにお立ち寄りいただき誠にありがとうございました。',
+                        'これからも「笑顔あふれる地域づくり」を目指し、各事業を通じて地域の皆さまとの繋がりを大切にしてまいります。'
+                    ],
+                    isNew: false
+                }
+            ];
+
+            // WordPress 連携時に差し替えるデータ取得層（初期は日付降順で最新順ソート）
+            function fetchNewsItems() {
+                return [...NEWS_MOCK_DATA].sort((a, b) => new Date(b.date) - new Date(a.date));
+            }
+
+            function escapeHtml(str) {
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function formatNewsDate(isoDate) {
+                return isoDate.replace(/-/g, '.');
+            }
+
+            const newsAllItems = fetchNewsItems();
+            const INITIAL_VISIBLE_COUNT = 5;
+
+            const newsState = {
+                selectedTag: 'all',
+                searchQuery: '',
+                visibleCount: INITIAL_VISIBLE_COUNT
+            };
+
+            const newsSearchInput = document.getElementById('newsSearchInput');
+            const newsSearchClear = document.getElementById('newsSearchClear');
+            const newsTagFilters = document.getElementById('newsTagFilters');
+            const newsFilterStatus = document.getElementById('newsFilterStatus');
+            const newsList = document.getElementById('newsList');
+            const newsEmptyState = document.getElementById('newsEmptyState');
+            const newsResetEmptyBtn = document.getElementById('newsResetEmptyBtn');
+            const newsLoadMoreWrap = document.getElementById('newsLoadMoreWrap');
+            const newsLoadMoreBtn = document.getElementById('newsLoadMoreBtn');
+
+            const newsModal = document.getElementById('newsModal');
+            const newsModalDate = document.getElementById('newsModalDate');
+            const newsModalTags = document.getElementById('newsModalTags');
+            const newsModalTitle = document.getElementById('newsModalTitle');
+            const newsModalBody = document.getElementById('newsModalBody');
+            const newsModalCloseIcon = document.getElementById('newsModalCloseIcon');
+            const newsModalCloseBtn = document.getElementById('newsModalCloseBtn');
+
+            // 全記事からタグ一覧と件数を集計
+            function getAllTagsWithCount() {
+                const counts = new Map();
+                newsAllItems.forEach(item => {
+                    item.tags.forEach(tag => {
+                        counts.set(tag, (counts.get(tag) || 0) + 1);
+                    });
+                });
+                const preferredOrder = ['不動産', '古民家再生', '美容', '中古車', 'キッチンカー', 'お知らせ'];
+                const sortedTags = Array.from(counts.keys()).sort((a, b) => {
+                    const ia = preferredOrder.indexOf(a);
+                    const ib = preferredOrder.indexOf(b);
+                    if (ia !== -1 && ib !== -1) return ia - ib;
+                    if (ia !== -1) return -1;
+                    if (ib !== -1) return 1;
+                    return a.localeCompare(b, 'ja');
+                });
+                return sortedTags.map(tag => ({ name: tag, count: counts.get(tag) }));
+            }
+
+            // 現在の条件で記事を絞り込む
+            function getFilteredNews() {
+                const query = newsState.searchQuery.trim().toLowerCase().replace(/^#/, '');
+                return newsAllItems.filter(item => {
+                    const matchesTag = newsState.selectedTag === 'all' || item.tags.includes(newsState.selectedTag);
+                    if (!matchesTag) return false;
+                    if (!query) return true;
+                    const inTags = item.tags.some(t => t.toLowerCase().includes(query));
+                    const inTitle = item.title.toLowerCase().includes(query);
+                    const inExcerpt = item.excerpt.toLowerCase().includes(query);
+                    return inTags || inTitle || inExcerpt;
+                });
+            }
+
+            // タグフィルターボタンを描画
+            function renderTagFilters() {
+                const tags = getAllTagsWithCount();
+                const allActive = newsState.selectedTag === 'all';
+                const allBtnClass = allActive
+                    ? 'bg-brand-orange text-white border-brand-orange shadow-sm'
+                    : 'bg-white text-gray-600 border-gray-200 hover:border-brand-orange hover:text-brand-orange';
+
+                let html = `
+                    <button type="button" data-tag="all" aria-pressed="${allActive}"
+                        class="news-tag-btn inline-flex items-center px-3.5 py-1.5 rounded-full text-xs md:text-sm font-bold border transition ${allBtnClass}">
+                        すべて
+                        <span class="ml-1.5 text-[11px] ${allActive ? 'text-white/90' : 'text-gray-400'}">${newsAllItems.length}</span>
+                    </button>
+                `;
+
+                tags.forEach(({ name, count }) => {
+                    const isActive = newsState.selectedTag === name;
+                    const btnClass = isActive
+                        ? 'bg-brand-orange text-white border-brand-orange shadow-sm'
+                        : 'bg-white text-gray-600 border-gray-200 hover:border-brand-orange hover:text-brand-orange';
+                    html += `
+                        <button type="button" data-tag="${escapeHtml(name)}" aria-pressed="${isActive}"
+                            class="news-tag-btn inline-flex items-center px-3.5 py-1.5 rounded-full text-xs md:text-sm font-bold border transition ${btnClass}">
+                            #${escapeHtml(name)}
+                            <span class="ml-1.5 text-[11px] ${isActive ? 'text-white/90' : 'text-gray-400'}">${count}</span>
+                        </button>
+                    `;
+                });
+
+                newsTagFilters.innerHTML = html;
+
+                newsTagFilters.querySelectorAll('.news-tag-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const clickedTag = btn.getAttribute('data-tag');
+                        if (clickedTag === 'all') {
+                            newsState.selectedTag = 'all';
+                        } else {
+                            newsState.selectedTag = (newsState.selectedTag === clickedTag) ? 'all' : clickedTag;
+                        }
+                        newsState.visibleCount = INITIAL_VISIBLE_COUNT;
+                        renderNewsSection();
+                    });
+                });
+            }
+
+            // 絞り込みステータスとお知らせ一覧を描画
+            function renderNewsSection() {
+                renderTagFilters();
+
+                const filtered = getFilteredNews();
+                const hasFilter = newsState.selectedTag !== 'all' || newsState.searchQuery.trim() !== '';
+
+                // ステータス表示
+                const conditionParts = [];
+                if (newsState.selectedTag !== 'all') {
+                    conditionParts.push(`<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-orange-50 text-brand-orange font-bold">#${escapeHtml(newsState.selectedTag)}</span>`);
+                }
+                if (newsState.searchQuery.trim() !== '') {
+                    conditionParts.push(`<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-gray-100 text-gray-700 font-bold">「${escapeHtml(newsState.searchQuery.trim())}」</span>`);
+                }
+
+                const statusText = hasFilter
+                    ? `<div class="flex flex-wrap items-center gap-1.5">${conditionParts.join('<span>×</span>')}<span>の検索結果：<strong class="text-gray-800">${filtered.length}件</strong></span></div>`
+                    : `<span>最新のお知らせを表示中（全 <strong class="text-gray-800">${filtered.length}件</strong>）</span>`;
+
+                const resetButtonHtml = hasFilter
+                    ? `<button type="button" id="newsResetInlineBtn" class="inline-flex items-center text-brand-orange font-bold hover:underline"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5 mr-1"></i>条件をクリア</button>`
+                    : '';
+
+                newsFilterStatus.innerHTML = `${statusText}${resetButtonHtml}`;
+
+                const inlineResetBtn = document.getElementById('newsResetInlineBtn');
+                if (inlineResetBtn) {
+                    inlineResetBtn.addEventListener('click', resetNewsFilters);
+                }
+
+                // 0件時の切り替え
+                if (filtered.length === 0) {
+                    newsList.classList.add('hidden');
+                    newsEmptyState.classList.remove('hidden');
+                    newsLoadMoreWrap.classList.add('hidden');
+                    if (window.lucide) lucide.createIcons();
+                    return;
+                }
+
+                newsList.classList.remove('hidden');
+                newsEmptyState.classList.add('hidden');
+
+                const visibleItems = filtered.slice(0, newsState.visibleCount);
+                newsList.innerHTML = visibleItems.map(item => {
+                    const tagsHtml = item.tags.map(tag => {
+                        const isSelected = newsState.selectedTag === tag;
+                        const badgeClass = isSelected
+                            ? 'bg-brand-orange text-white border-brand-orange'
+                            : 'bg-orange-50/80 text-brand-orange border-orange-100 hover:bg-brand-orange hover:text-white';
+                        return `
+                            <button type="button" data-inline-tag="${escapeHtml(tag)}"
+                                class="news-inline-tag inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold border transition ${badgeClass}">
+                                #${escapeHtml(tag)}
+                            </button>
+                        `;
+                    }).join('');
+
+                    const newBadge = item.isNew
+                        ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider bg-brand-green text-white">NEW</span>`
+                        : '';
+
+                    return `
+                        <article data-news-id="${item.id}" tabindex="0" role="button"
+                            class="news-card group p-5 md:p-6 hover:bg-orange-50/30 transition cursor-pointer flex items-center justify-between gap-4 news-item-animate focus:outline-none focus:bg-orange-50/40">
+                            <div class="flex-1 min-w-0">
+                                <div class="flex flex-wrap items-center gap-2 mb-2">
+                                    <time class="text-xs md:text-sm font-medium text-gray-500 tabular-nums">${formatNewsDate(item.date)}</time>
+                                    ${newBadge}
+                                    <div class="flex flex-wrap gap-1.5">${tagsHtml}</div>
+                                </div>
+                                <h4 class="text-base md:text-lg font-bold text-gray-900 group-hover:text-brand-orange transition leading-snug">
+                                    ${escapeHtml(item.title)}
+                                </h4>
+                                <p class="text-xs md:text-sm text-gray-600 mt-1.5 line-clamp-2 leading-relaxed">
+                                    ${escapeHtml(item.excerpt)}
+                                </p>
+                            </div>
+                            <div class="flex-shrink-0 w-9 h-9 rounded-full bg-gray-50 group-hover:bg-brand-orange group-hover:text-white text-gray-400 flex items-center justify-center transition">
+                                <i data-lucide="chevron-right" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform"></i>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+
+                // 記事内のタグクリックでそのまま絞り込み
+                newsList.querySelectorAll('.news-inline-tag').forEach(tagBtn => {
+                    tagBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const tag = tagBtn.getAttribute('data-inline-tag');
+                        newsState.selectedTag = (newsState.selectedTag === tag) ? 'all' : tag;
+                        newsState.visibleCount = INITIAL_VISIBLE_COUNT;
+                        renderNewsSection();
+                    });
+                });
+
+                // 記事クリック・Enterキーで詳細モーダルを開く
+                newsList.querySelectorAll('.news-card').forEach(card => {
+                    const id = Number(card.getAttribute('data-news-id'));
+                    card.addEventListener('click', () => openNewsModal(id));
+                    card.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            openNewsModal(id);
+                        }
+                    });
+                });
+
+                // もっと見るボタン制御
+                const remaining = filtered.length - visibleItems.length;
+                if (remaining > 0) {
+                    newsLoadMoreWrap.classList.remove('hidden');
+                    newsLoadMoreBtn.querySelector('span').textContent = `もっと見る（残り${remaining}件）`;
+                } else {
+                    newsLoadMoreWrap.classList.add('hidden');
+                }
+
+                if (window.lucide) lucide.createIcons();
+            }
+
+            function resetNewsFilters() {
+                newsState.selectedTag = 'all';
+                newsState.searchQuery = '';
+                newsState.visibleCount = INITIAL_VISIBLE_COUNT;
+                newsSearchInput.value = '';
+                newsSearchClear.classList.add('hidden');
+                renderNewsSection();
+            }
+
+            // モーダル制御
+            function openNewsModal(id) {
+                const item = newsAllItems.find(n => n.id === id);
+                if (!item) return;
+
+                newsModalDate.textContent = formatNewsDate(item.date);
+                newsModalTitle.textContent = item.title;
+                newsModalTags.innerHTML = item.tags.map(tag => `
+                    <button type="button" data-modal-tag="${escapeHtml(tag)}"
+                        class="news-modal-tag inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-orange-50 text-brand-orange border border-orange-100 hover:bg-brand-orange hover:text-white transition">
+                        #${escapeHtml(tag)}
+                    </button>
+                `).join('');
+
+                const paragraphsHtml = item.content.map(p => `<p>${escapeHtml(p)}</p>`).join('');
+                const linkHtml = item.link
+                    ? `<div class="pt-3"><a href="${escapeHtml(item.link.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center bg-brand-orange text-white text-sm font-bold px-6 py-2.5 rounded-full shadow-sm hover:bg-orange-600 transition">${escapeHtml(item.link.label)}<i data-lucide="external-link" class="w-4 h-4 ml-2"></i></a></div>`
+                    : '';
+
+                newsModalBody.innerHTML = paragraphsHtml + linkHtml;
+
+                newsModalTags.querySelectorAll('.news-modal-tag').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const tag = btn.getAttribute('data-modal-tag');
+                        closeNewsModal();
+                        newsState.selectedTag = tag;
+                        newsState.visibleCount = INITIAL_VISIBLE_COUNT;
+                        renderNewsSection();
+                        document.getElementById('news').scrollIntoView({ behavior: 'smooth' });
+                    });
+                });
+
+                newsModal.classList.remove('hidden');
+                newsModal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+                if (window.lucide) lucide.createIcons();
+            }
+
+            function closeNewsModal() {
+                newsModal.classList.add('hidden');
+                newsModal.classList.remove('flex');
+                document.body.style.overflow = '';
+            }
+
+            newsSearchInput.addEventListener('input', (e) => {
+                newsState.searchQuery = e.target.value;
+                newsState.visibleCount = INITIAL_VISIBLE_COUNT;
+                newsSearchClear.classList.toggle('hidden', newsState.searchQuery.length === 0);
+                renderNewsSection();
+            });
+
+            newsSearchClear.addEventListener('click', () => {
+                newsState.searchQuery = '';
+                newsState.visibleCount = INITIAL_VISIBLE_COUNT;
+                newsSearchInput.value = '';
+                newsSearchClear.classList.add('hidden');
+                newsSearchInput.focus();
+                renderNewsSection();
+            });
+
+            newsResetEmptyBtn.addEventListener('click', resetNewsFilters);
+
+            newsLoadMoreBtn.addEventListener('click', () => {
+                newsState.visibleCount += INITIAL_VISIBLE_COUNT;
+                renderNewsSection();
+            });
+
+            newsModalCloseIcon.addEventListener('click', closeNewsModal);
+            newsModalCloseBtn.addEventListener('click', closeNewsModal);
+            newsModal.addEventListener('click', (e) => {
+                if (e.target === newsModal) closeNewsModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !newsModal.classList.contains('hidden')) {
+                    closeNewsModal();
+                }
+            });
+
+            // 初回描画（最新順で表示）
+            renderNewsSection();
         });
     </script>
 </body>
