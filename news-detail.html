@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>お知らせ詳細 | 株式会社キャン</title>
+    <link rel="icon" href="./image/logo.png">
+    <link rel="apple-touch-icon" href="./image/logo.png">
+    <meta name="description" content="株式会社キャン（キャンビレッジ開発）のお知らせ詳細ページです。不動産売買、古民家再生、美容、中古車販売、キッチンカー事業などの最新情報をお届けします。">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-orange': '#E86C4F',
+                        'brand-green': '#4A7c59',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+        }
+        .font-serif {
+            font-family: 'Noto Serif JP', serif;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        .nav-link.active {
+            color: #E86C4F;
+            font-weight: 700;
+        }
+        header.scrolled {
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        header, header > div {
+            transition: all 0.3s ease;
+        }
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .detail-fade-in {
+            animation: fadeUp 0.45s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased flex flex-col min-h-screen">
+
+    <!-- 共通固定ヘッダー -->
+    <header class="bg-white/95 backdrop-blur-sm shadow-sm fixed w-full z-50 transition-all duration-300 h-20 flex items-center">
+        <div class="w-full max-w-[1920px] mx-auto px-4 lg:px-10 h-20 flex items-center justify-between relative transition-all duration-300">
+            <a href="./index.html" class="flex items-center group flex-shrink-0 mr-4">
+                <img src="./image/logo.png"
+                     alt="株式会社キャン キャンビレッジ開発"
+                     class="h-14 w-auto object-contain group-hover:opacity-80 transition">
+                <span class="ml-3 text-lg font-bold text-gray-800 group-hover:opacity-80 transition">
+                    株式会社キャン
+                </span>
+            </a>
+
+            <nav class="hidden lg:flex flex-1 justify-center items-center space-x-8 text-sm font-medium text-gray-600 whitespace-nowrap">
+                <a href="./index.html#home" class="nav-link hover:text-brand-orange transition duration-300">ホーム</a>
+                <a href="./index.html#news" class="nav-link active hover:text-brand-orange transition duration-300">お知らせ</a>
+                <a href="./index.html#philosophy" class="nav-link hover:text-brand-orange transition duration-300">理念・メッセージ</a>
+                <a href="./index.html#real-estate" class="nav-link hover:text-brand-orange transition duration-300">不動産事業</a>
+                <a href="./index.html#other-works" class="nav-link hover:text-brand-orange transition duration-300">その他の事業</a>
+                <a href="./index.html#company" class="nav-link hover:text-brand-orange transition duration-300">会社概要</a>
+            </nav>
+
+            <div class="hidden lg:flex items-center space-x-5 flex-shrink-0 ml-4">
+                <div class="flex flex-col items-end">
+                    <span class="text-[10px] text-gray-500 font-bold tracking-widest">受付 10:00-17:00</span>
+                    <a href="tel:0249548325" class="flex items-center text-gray-800 hover:text-brand-orange font-bold text-xl leading-none transition duration-300 group">
+                        <i data-lucide="phone" class="w-5 h-5 mr-1 group-hover:text-brand-orange transition duration-300"></i>
+                        024-954-8325
+                    </a>
+                </div>
+                <a href="./index.html#contact" class="bg-brand-orange text-white px-6 py-2.5 rounded-full text-sm font-bold hover:bg-orange-600 transition shadow-md flex items-center whitespace-nowrap">
+                    <i data-lucide="mail" class="w-4 h-4 mr-2"></i>
+                    お問い合わせ
+                </a>
+            </div>
+
+            <button type="button" aria-label="メニューを開く" class="lg:hidden text-gray-700 p-2 hover:bg-gray-100 rounded-md transition" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                <i data-lucide="menu" class="w-7 h-7"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 absolute top-full left-0 w-full shadow-xl z-40">
+            <div class="container mx-auto px-4 py-6 flex flex-col space-y-4">
+                <a href="./index.html#home" class="block py-3 hover:text-brand-orange border-b border-gray-100 font-bold text-gray-700">ホーム</a>
+                <a href="./index.html#news" class="block py-3 text-brand-orange border-b border-gray-100 font-bold">お知らせ</a>
+                <a href="./index.html#philosophy" class="block py-3 hover:text-brand-orange border-b border-gray-100 font-bold text-gray-700">理念・メッセージ</a>
+                <a href="./index.html#real-estate" class="block py-3 hover:text-brand-orange border-b border-gray-100 font-bold text-gray-700">不動産事業</a>
+                <a href="./index.html#other-works" class="block py-3 hover:text-brand-orange border-b border-gray-100 font-bold text-gray-700">その他の事業</a>
+                <a href="./index.html#company" class="block py-3 hover:text-brand-orange mb-4 font-bold text-gray-700">会社概要</a>
+
+                <div class="bg-gray-50 p-4 rounded-xl">
+                    <p class="text-center text-xs text-gray-500 mb-2">受付時間 10:00-17:00</p>
+                    <div class="grid grid-cols-2 gap-3">
+                        <a href="tel:0249548325" class="flex items-center justify-center bg-white border border-gray-200 py-3 rounded-lg text-gray-800 font-bold hover:bg-gray-100 shadow-sm hover:text-brand-orange transition">
+                            <i data-lucide="phone" class="w-4 h-4 mr-2 text-brand-orange"></i> 電話
+                        </a>
+                        <a href="./index.html#contact" class="flex items-center justify-center bg-brand-orange text-white py-3 rounded-lg font-bold hover:bg-orange-600 shadow-md">
+                            <i data-lucide="mail" class="w-4 h-4 mr-2"></i> メール
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- パンくずリスト -->
+    <div class="pt-20 bg-white border-b border-gray-100">
+        <div class="container mx-auto px-4 max-w-4xl py-3.5">
+            <nav aria-label="パンくずリスト" class="flex items-center text-xs md:text-sm text-gray-500 overflow-hidden">
+                <a href="./index.html" class="hover:text-brand-orange transition flex-shrink-0">ホーム</a>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5 mx-2 text-gray-300 flex-shrink-0"></i>
+                <a href="./index.html#news" class="hover:text-brand-orange transition flex-shrink-0">お知らせ</a>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5 mx-2 text-gray-300 flex-shrink-0"></i>
+                <span id="breadcrumbTitle" class="text-gray-700 font-medium truncate">お知らせ詳細</span>
+            </nav>
+        </div>
+    </div>
+
+    <!-- メインコンテンツ -->
+    <main class="flex-1 py-10 md:py-16">
+        <div class="container mx-auto px-4 max-w-4xl">
+
+            <!-- 記事詳細エリア -->
+            <div id="newsArticleContainer" class="hidden detail-fade-in">
+                <article class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden">
+                    <!-- 記事ヘッダー -->
+                    <div class="p-6 md:p-12 pb-6 md:pb-8 border-b border-gray-100">
+                        <div class="flex flex-wrap items-center gap-2.5 mb-4">
+                            <time id="articleDate" class="inline-flex items-center text-xs md:text-sm font-medium text-gray-500 tabular-nums"></time>
+                            <span id="articleNewBadge" class="hidden inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider bg-brand-green text-white">NEW</span>
+                            <div id="articleTags" class="flex flex-wrap gap-1.5"></div>
+                        </div>
+                        <h1 id="articleTitle" class="text-2xl md:text-3xl font-bold text-gray-900 leading-snug"></h1>
+                    </div>
+
+                    <!-- アイキャッチ画像（任意） -->
+                    <div id="articleThumbnailWrap" class="hidden px-6 md:px-12 pt-6 md:pt-8">
+                        <div class="rounded-2xl overflow-hidden bg-gray-100 aspect-[16/9] max-h-[420px] w-full shadow-sm">
+                            <img id="articleThumbnail" src="" alt="" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+
+                    <!-- 記事本文 -->
+                    <div class="p-6 md:p-12 pt-6 md:pt-8">
+                        <!-- 要点ハイライト枠（任意） -->
+                        <div id="articleHighlightWrap" class="hidden bg-gray-50 p-5 md:p-6 rounded-2xl border-l-4 border-brand-green mb-8">
+                            <h2 id="articleHighlightTitle" class="font-bold text-brand-green text-sm md:text-base mb-3 flex items-center">
+                                <i data-lucide="info" class="w-4 h-4 mr-2 flex-shrink-0"></i>
+                                <span></span>
+                            </h2>
+                            <ul id="articleHighlightItems" class="space-y-2 text-xs md:text-sm text-gray-700"></ul>
+                        </div>
+
+                        <!-- 段落本文 -->
+                        <div id="articleBody" class="space-y-6 text-gray-700 leading-loose text-sm md:text-base"></div>
+
+                        <!-- 外部関連リンク（任意） -->
+                        <div id="articleLinkWrap" class="hidden mt-8 pt-6 border-t border-gray-100">
+                            <a id="articleLinkBtn" href="#" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center bg-brand-orange text-white font-bold text-sm md:text-base px-7 py-3.5 rounded-full shadow-md hover:bg-orange-600 transition transform hover:-translate-y-0.5">
+                                <span id="articleLinkLabel"></span>
+                                <i data-lucide="external-link" class="w-4 h-4 ml-2"></i>
+                            </a>
+                        </div>
+
+                        <!-- 記事下部タグ再掲（トップページのタグ検索へ連動） -->
+                        <div class="mt-10 pt-6 border-t border-gray-100 flex flex-wrap items-center gap-2">
+                            <span class="text-xs font-bold text-gray-500 flex items-center mr-1">
+                                <i data-lucide="tag" class="w-3.5 h-3.5 mr-1 text-brand-orange"></i>関連タグで探す：
+                            </span>
+                            <div id="articleFooterTags" class="flex flex-wrap gap-2"></div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- お問い合わせミニCTA -->
+                <div class="mt-8 bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="text-center md:text-left">
+                        <span class="text-brand-orange font-bold tracking-widest uppercase text-xs block mb-1">Contact</span>
+                        <h2 class="text-lg md:text-xl font-bold text-gray-900 mb-1.5">この記事・事業についてのご相談はこちら</h2>
+                        <p class="text-xs md:text-sm text-gray-600">不動産売買・空き家活用・その他事業に関することなど、お気軽にお問い合わせください。</p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto flex-shrink-0">
+                        <a href="tel:0249548325" class="inline-flex items-center justify-center bg-gray-900 text-white font-bold text-sm px-6 py-3 rounded-full hover:bg-gray-800 transition whitespace-nowrap">
+                            <i data-lucide="phone" class="w-4 h-4 mr-2"></i>024-954-8325
+                        </a>
+                        <a href="./index.html#contact" class="inline-flex items-center justify-center bg-brand-orange text-white font-bold text-sm px-6 py-3 rounded-full hover:bg-orange-600 transition shadow-sm whitespace-nowrap">
+                            <i data-lucide="mail" class="w-4 h-4 mr-2"></i>お問い合わせ
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 前後の記事ナビゲーション -->
+                <nav aria-label="前後の記事" class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div id="prevArticleSlot"></div>
+                    <div id="nextArticleSlot"></div>
+                </nav>
+
+                <!-- 一覧へ戻るボタン -->
+                <div class="mt-8 text-center">
+                    <a href="./index.html#news" class="inline-flex items-center bg-white border-2 border-brand-orange text-brand-orange font-bold text-sm md:text-base px-8 py-3 rounded-full hover:bg-brand-orange hover:text-white transition shadow-sm">
+                        <i data-lucide="arrow-left" class="w-4 h-4 mr-2"></i>お知らせ一覧へ戻る
+                    </a>
+                </div>
+
+                <!-- 関連記事セクション -->
+                <section id="relatedNewsSection" class="hidden mt-14 pt-12 border-t border-gray-200">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <span class="text-brand-orange font-bold tracking-widest uppercase text-xs block mb-1">Related News</span>
+                            <h2 class="text-xl md:text-2xl font-bold text-gray-900">関連するお知らせ</h2>
+                        </div>
+                        <a href="./index.html#news" class="text-xs md:text-sm font-bold text-brand-orange hover:underline inline-flex items-center">
+                            一覧を見る<i data-lucide="chevron-right" class="w-4 h-4 ml-0.5"></i>
+                        </a>
+                    </div>
+                    <div id="relatedNewsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+                </section>
+            </div>
+
+            <!-- 記事が見つからない場合のフォールバック -->
+            <div id="newsNotFound" class="hidden bg-white rounded-3xl shadow-sm border border-gray-100 p-10 md:p-16 text-center detail-fade-in">
+                <div class="w-16 h-16 bg-orange-50 text-brand-orange rounded-full flex items-center justify-center mx-auto mb-5">
+                    <i data-lucide="file-x-2" class="w-8 h-8"></i>
+                </div>
+                <h1 class="text-xl md:text-2xl font-bold text-gray-900 mb-3">お探しの記事が見つかりませんでした</h1>
+                <p class="text-sm md:text-base text-gray-600 mb-8 max-w-md mx-auto leading-relaxed">
+                    記事が削除されたか、URLが正しくない可能性があります。お知らせ一覧から最新の記事をご覧ください。
+                </p>
+                <a href="./index.html#news" class="inline-flex items-center bg-brand-orange text-white font-bold text-sm md:text-base px-8 py-3.5 rounded-full shadow-md hover:bg-orange-600 transition">
+                    <i data-lucide="arrow-left" class="w-4 h-4 mr-2"></i>お知らせ一覧へ戻る
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- 共通フッター -->
+    <footer class="bg-gray-900 text-white pt-12 md:pt-16 pb-8 border-t-4 border-brand-orange mt-auto">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <div class="lg:col-span-2">
+                    <h2 class="text-2xl md:text-3xl font-bold mb-4 flex items-center">
+                        <span class="text-brand-orange mr-2">Can</span> 株式会社キャン
+                    </h2>
+                    <p class="text-gray-400 text-sm mb-6">キャンビレッジ開発</p>
+                    <p class="text-gray-400 leading-relaxed mb-6 max-w-md text-sm md:text-base">
+                        地域に雇用を創出し、笑顔あふれる地域づくりを。<br>
+                        「綺麗」を基準に、不動産・美容・飲食・自動車など多角的に事業を展開しています。
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="https://www.instagram.com/can_can_0731/?igsh=NDRvY3I5NnZjMTNy&utm_source=qr#" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-brand-orange transition text-white">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="mailto:can.20250515@gmail.com" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-brand-orange transition text-white">
+                            <i data-lucide="mail" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-bold mb-4 border-b border-gray-700 pb-2">Links</h3>
+                    <ul class="space-y-3 text-gray-400 text-sm md:text-base">
+                        <li><a href="./index.html#home" class="hover:text-brand-orange transition">ホーム</a></li>
+                        <li><a href="./index.html#news" class="hover:text-brand-orange transition">お知らせ</a></li>
+                        <li><a href="./index.html#philosophy" class="hover:text-brand-orange transition">理念・代表メッセージ</a></li>
+                        <li><a href="./index.html#real-estate" class="hover:text-brand-orange transition">不動産事業</a></li>
+                        <li><a href="./index.html#other-works" class="hover:text-brand-orange transition">その他の事業</a></li>
+                        <li><a href="./index.html#company" class="hover:text-brand-orange transition">会社概要</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-bold mb-4 border-b border-gray-700 pb-2">Contact</h3>
+                    <ul class="space-y-4 text-gray-400 text-sm md:text-base">
+                        <li class="flex items-start">
+                            <i data-lucide="map-pin" class="w-5 h-5 mr-3 text-brand-orange flex-shrink-0 mt-0.5"></i>
+                            <span>〒963-8041<br>福島県郡山市富田東5-263</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-lucide="phone" class="w-5 h-5 mr-3 text-brand-orange flex-shrink-0"></i>
+                            <a href="tel:0249548325" class="hover:text-white transition">024-954-8325</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-lucide="clock" class="w-5 h-5 mr-3 text-brand-orange flex-shrink-0"></i>
+                            <span>10:00 - 17:00</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 text-center md:text-left">
+                <div class="flex flex-wrap gap-2 md:gap-4 mb-4 md:mb-0 justify-center">
+                    <span>建設業経営管理責任者</span>
+                    <span class="hidden md:inline">|</span>
+                    <span>宅地建物取引業免許証</span>
+                    <span class="hidden md:inline">|</span>
+                    <span>自動車商古物商許可</span>
+                    <span class="hidden md:inline">|</span>
+                    <span>美容師免許</span>
+                    <span class="hidden md:inline">|</span>
+                    <span>美容管理免許</span>
+                </div>
+                <p>© 2025 Can Co., Ltd. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./news-data.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // ヘッダーのスクロール時の伸縮
+            const header = document.querySelector('header');
+            const headerContainer = header.querySelector('div');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                    header.classList.replace('h-20', 'h-16');
+                    headerContainer.classList.replace('h-20', 'h-16');
+                } else {
+                    header.classList.remove('scrolled');
+                    header.classList.replace('h-16', 'h-20');
+                    headerContainer.classList.replace('h-16', 'h-20');
+                }
+            });
+
+            const { escapeHtml, formatDate, fetchById, getAdjacent, getRelated } = window.CanNews;
+
+            const params = new URLSearchParams(window.location.search);
+            const rawId = params.get('id');
+            const article = rawId ? fetchById(rawId) : null;
+
+            const articleContainer = document.getElementById('newsArticleContainer');
+            const notFoundContainer = document.getElementById('newsNotFound');
+            const breadcrumbTitle = document.getElementById('breadcrumbTitle');
+
+            if (!article) {
+                document.title = '記事が見つかりません | お知らせ | 株式会社キャン';
+                breadcrumbTitle.textContent = '記事が見つかりません';
+                notFoundContainer.classList.remove('hidden');
+                if (window.lucide) lucide.createIcons();
+                return;
+            }
+
+            // ページタイトル・パンくず更新
+            document.title = `${article.title} | お知らせ | 株式会社キャン`;
+            breadcrumbTitle.textContent = article.title;
+
+            // 日付・NEWバッジ・タイトル
+            document.getElementById('articleDate').innerHTML =
+                `<i data-lucide="calendar" class="w-4 h-4 mr-1.5 text-brand-orange"></i>${escapeHtml(formatDate(article.date))}`;
+            if (article.isNew) {
+                document.getElementById('articleNewBadge').classList.remove('hidden');
+            }
+            document.getElementById('articleTitle').textContent = article.title;
+
+            // タグバッジ生成（クリックするとトップページの該当タグ絞り込み状態へ遷移）
+            const buildTagLinks = (tags, sizeClass) => tags.map(tag => {
+                const tagUrl = `./index.html?tag=${encodeURIComponent(tag)}#news`;
+                return `
+                    <a href="${tagUrl}"
+                       class="inline-flex items-center ${sizeClass} rounded-full font-bold bg-orange-50 text-brand-orange border border-orange-100 hover:bg-brand-orange hover:text-white transition">
+                        #${escapeHtml(tag)}
+                    </a>
+                `;
+            }).join('');
+
+            document.getElementById('articleTags').innerHTML = buildTagLinks(article.tags, 'px-2.5 py-0.5 text-xs');
+            document.getElementById('articleFooterTags').innerHTML = buildTagLinks(article.tags, 'px-3.5 py-1 text-xs md:text-sm');
+
+            // アイキャッチ画像（任意）
+            if (article.thumbnail) {
+                const thumbWrap = document.getElementById('articleThumbnailWrap');
+                const thumbImg = document.getElementById('articleThumbnail');
+                thumbImg.src = article.thumbnail;
+                thumbImg.alt = article.thumbnailAlt || article.title;
+                thumbWrap.classList.remove('hidden');
+            }
+
+            // 要点ハイライト枠（任意）
+            if (article.highlight && Array.isArray(article.highlight.items) && article.highlight.items.length > 0) {
+                const hlWrap = document.getElementById('articleHighlightWrap');
+                document.getElementById('articleHighlightTitle').querySelector('span').textContent = article.highlight.title;
+                document.getElementById('articleHighlightItems').innerHTML = article.highlight.items
+                    .map(line => `<li class="flex items-start"><span class="w-1.5 h-1.5 bg-brand-green rounded-full mr-2.5 mt-2 flex-shrink-0"></span><span>${escapeHtml(line)}</span></li>`)
+                    .join('');
+                hlWrap.classList.remove('hidden');
+            }
+
+            // 本文段落
+            document.getElementById('articleBody').innerHTML = article.content
+                .map(paragraph => `<p>${escapeHtml(paragraph)}</p>`)
+                .join('');
+
+            // 外部関連リンク（任意）
+            if (article.link && article.link.url) {
+                const linkWrap = document.getElementById('articleLinkWrap');
+                const linkBtn = document.getElementById('articleLinkBtn');
+                document.getElementById('articleLinkLabel').textContent = article.link.label;
+                linkBtn.href = article.link.url;
+                linkWrap.classList.remove('hidden');
+            }
+
+            // 前後の記事ナビゲーション
+            const { newer, older } = getAdjacent(article.id);
+            const prevSlot = document.getElementById('prevArticleSlot');
+            const nextSlot = document.getElementById('nextArticleSlot');
+
+            if (newer) {
+                prevSlot.innerHTML = `
+                    <a href="./news-detail.html?id=${newer.id}" class="group block h-full bg-white rounded-2xl p-5 shadow-sm border border-gray-100 hover:border-brand-orange/40 hover:shadow-md transition">
+                        <span class="text-xs font-bold text-gray-400 group-hover:text-brand-orange transition flex items-center mb-1.5">
+                            <i data-lucide="chevron-left" class="w-4 h-4 mr-1"></i>新しいお知らせ
+                        </span>
+                        <p class="text-sm font-bold text-gray-800 group-hover:text-brand-orange transition line-clamp-2 leading-snug">${escapeHtml(newer.title)}</p>
+                    </a>
+                `;
+            }
+
+            if (older) {
+                nextSlot.innerHTML = `
+                    <a href="./news-detail.html?id=${older.id}" class="group block h-full bg-white rounded-2xl p-5 shadow-sm border border-gray-100 hover:border-brand-orange/40 hover:shadow-md transition md:text-right">
+                        <span class="text-xs font-bold text-gray-400 group-hover:text-brand-orange transition flex items-center md:justify-end mb-1.5">
+                            以前のお知らせ<i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i>
+                        </span>
+                        <p class="text-sm font-bold text-gray-800 group-hover:text-brand-orange transition line-clamp-2 leading-snug">${escapeHtml(older.title)}</p>
+                    </a>
+                `;
+            }
+
+            // 関連記事セクション
+            const relatedItems = getRelated(article, 3);
+            if (relatedItems.length > 0) {
+                const relatedSection = document.getElementById('relatedNewsSection');
+                const relatedGrid = document.getElementById('relatedNewsGrid');
+                relatedGrid.innerHTML = relatedItems.map(rel => `
+                    <a href="./news-detail.html?id=${rel.id}" class="group bg-white rounded-2xl p-5 shadow-sm border border-gray-100 hover:shadow-md hover:-translate-y-0.5 transition flex flex-col justify-between">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-1.5 mb-2.5">
+                                <time class="text-xs text-gray-500 font-medium tabular-nums">${escapeHtml(formatDate(rel.date))}</time>
+                                ${rel.tags.map(t => `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-orange-50 text-brand-orange">#${escapeHtml(t)}</span>`).join('')}
+                            </div>
+                            <h3 class="text-sm md:text-base font-bold text-gray-900 group-hover:text-brand-orange transition leading-snug line-clamp-2 mb-2">${escapeHtml(rel.title)}</h3>
+                            <p class="text-xs text-gray-600 line-clamp-2 leading-relaxed">${escapeHtml(rel.excerpt)}</p>
+                        </div>
+                        <span class="mt-4 inline-flex items-center text-xs font-bold text-brand-orange">
+                            記事を読む<i data-lucide="chevron-right" class="w-3.5 h-3.5 ml-0.5 group-hover:translate-x-0.5 transition-transform"></i>
+                        </span>
+                    </a>
+                `).join('');
+                relatedSection.classList.remove('hidden');
+            }
+
+            articleContainer.classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

@@ -736,47 +736,7 @@
         </div>
     </footer>
 
-    <!-- お知らせ詳細モーダル -->
-    <div
-        id="newsModal"
-        class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="newsModalTitle"
-    >
-        <div class="bg-white rounded-3xl shadow-2xl max-w-2xl w-full max-h-[85vh] overflow-hidden flex flex-col">
-            <div class="px-6 md:px-8 pt-6 pb-4 border-b border-gray-100 flex items-start justify-between gap-4">
-                <div>
-                    <div class="flex flex-wrap items-center gap-2 mb-2">
-                        <time id="newsModalDate" class="text-xs md:text-sm font-medium text-gray-500 tabular-nums"></time>
-                        <div id="newsModalTags" class="flex flex-wrap gap-1.5"></div>
-                    </div>
-                    <h4 id="newsModalTitle" class="text-lg md:text-2xl font-bold text-gray-900 leading-snug"></h4>
-                </div>
-                <button
-                    type="button"
-                    id="newsModalCloseIcon"
-                    aria-label="モーダルを閉じる"
-                    class="p-2 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded-full transition flex-shrink-0"
-                >
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-            <div id="newsModalBody" class="px-6 md:px-8 py-6 overflow-y-auto text-sm md:text-base text-gray-700 leading-loose space-y-4">
-                <!-- JSで動的に描画 -->
-            </div>
-            <div class="px-6 md:px-8 py-4 border-t border-gray-100 bg-gray-50/70 flex justify-end">
-                <button
-                    type="button"
-                    id="newsModalCloseBtn"
-                    class="bg-gray-900 text-white text-sm font-bold px-6 py-2.5 rounded-full hover:bg-gray-800 transition"
-                >
-                    閉じる
-                </button>
-            </div>
-        </div>
-    </div>
-
+    <script src="./news-data.js"></script>
     <script>
         // アイコンの初期化
         lucide.createIcons();
@@ -864,143 +824,7 @@
             /* -----------------------------------------------
                4. お知らせ機能（WordPress REST API 連携想定モック）
             ----------------------------------------------- */
-            // 将来 WordPress と接続する際は、下記 NEWS_MOCK_DATA の取得部分を
-            // fetch('https://<WPドメイン>/wp-json/wp/v2/posts?_embed') に差し替えて利用できます。
-            const NEWS_MOCK_DATA = [
-                {
-                    id: 1,
-                    date: '2026-12-10',
-                    title: '年末年始の休業日のお知らせ',
-                    tags: ['お知らせ'],
-                    excerpt: '誠に勝手ながら、2026年12月29日（火）〜2027年1月4日（月）まで年末年始休業とさせていただきます。',
-                    content: [
-                        '平素は格別のご高配を賜り、厚く御礼申し上げます。',
-                        '株式会社キャン（キャンビレッジ開発）では、下記の期間を年末年始休業とさせていただきます。',
-                        '【休業期間】2026年12月29日（火）〜 2027年1月4日（月）',
-                        '休業期間中にいただきましたお問い合わせフォームからのご連絡につきましては、2027年1月5日（火）10:00より順次ご対応いたします。ご不便をおかけいたしますが、何卒よろしくお願い申し上げます。'
-                    ],
-                    isNew: true
-                },
-                {
-                    id: 2,
-                    date: '2026-12-03',
-                    title: '郡山市内の古民家再生・空き家活用のご相談受付を強化しています',
-                    tags: ['不動産', '古民家再生'],
-                    excerpt: '空き家の解体をご検討の前に、建物の良さを生かして次のオーナー様へ繋ぐ再生プランをご提案いたします。',
-                    content: [
-                        '株式会社キャンでは、「空き家を単に解体するのではなく、次のオーナー様へ繋ぎ地域を元気にする」という想いで古民家再生に取り組んでいます。',
-                        'ご実家の空き家や相続された古民家など、「どう活用すればよいか分からない」「まずは査定や活用案だけ聞いてみたい」といった段階からでもお気軽にご相談ください。',
-                        'お電話（024-954-8325）または本サイトのお問い合わせフォームより随時受け付けております。'
-                    ],
-                    isNew: true
-                },
-                {
-                    id: 3,
-                    date: '2026-11-25',
-                    title: '12月のキッチンカー出店スケジュールのご案内（あったかおでん・焼き芋）',
-                    tags: ['キッチンカー'],
-                    excerpt: '寒い季節にぴったりの特製おでん・野菜スープ・焼き芋をご用意して郡山市内各所へ出店いたします。',
-                    content: [
-                        'いつも「Kitchnキャン2」をご利用いただきありがとうございます！',
-                        '12月も地域のイベントや公園を中心に、心も体も温まる特製おでん・野菜スープ・ほくほくの焼き芋をお届けしてまいります。',
-                        '詳しい出店場所・日程・当日のメニュー変更などは公式Instagramにて随時発信しておりますので、ぜひチェックしてお立ち寄りください。'
-                    ],
-                    link: {
-                        label: 'キッチンカーInstagramを見る',
-                        url: 'https://www.instagram.com/can_can_0731/?igsh=NDRvY3I5NnZjMTNy&utm_source=qr#'
-                    },
-                    isNew: false
-                },
-                {
-                    id: 4,
-                    date: '2026-11-18',
-                    title: '地主様直接取引による新着売買物件を公開しました',
-                    tags: ['不動産'],
-                    excerpt: '郡山市エリアの土地・戸建てなど、地主様との直接取引によるおすすめ売買物件情報を更新いたしました。',
-                    content: [
-                        '不動産事業「キャンビレッジ開発」の物件情報を更新いたしました。',
-                        '弊社の強みである地主様との直接取引物件を中心に、住まいづくりや事業用地としてご検討いただける物件をご紹介しております。',
-                        '物件の詳細はアットホーム掲載ページおよび公式Instagramにてご覧いただけます。内見や資金計画のご相談もお気軽にどうぞ。'
-                    ],
-                    link: {
-                        label: 'アットホームで物件一覧を見る',
-                        url: 'https://www.athome.co.jp/ahsd/can.html'
-                    },
-                    isNew: false
-                },
-                {
-                    id: 5,
-                    date: '2026-11-05',
-                    title: 'ヘアカラーサロン「atelier rak2」冬のツヤ髪ケアのご案内',
-                    tags: ['美容'],
-                    excerpt: '乾燥が気になる季節に向けて、髪と頭皮にやさしいヘアカラー＆トリートメントメニューをご案内しております。',
-                    content: [
-                        '地域の皆さまを「綺麗」にするヘアカラーサロン「atelier rak2」からのお知らせです。',
-                        '空気が乾燥しやすい冬の時期に合わせた、うるおいとツヤを保つケアメニューをご用意しております。',
-                        'ご予約方法や店休日、施術スタイルのご紹介はWebサイトおよびInstagramをご覧ください。'
-                    ],
-                    link: {
-                        label: 'atelier rak2 Webサイトを見る',
-                        url: 'http://atelier-rak2.com/'
-                    },
-                    isNew: false
-                },
-                {
-                    id: 6,
-                    date: '2026-10-22',
-                    title: '厳選中古車の入庫情報と無料買取査定のご案内',
-                    tags: ['中古車'],
-                    excerpt: '日常使いに便利な軽自動車・コンパクトカーを中心に状態良好な車両が入庫しました。買取査定も承ります。',
-                    content: [
-                        '中古車買取販売事業では、一台一台丁寧に仕上げた厳選車両をご案内しております。',
-                        'お乗り換えやご不要になったお車の買取査定も無料で承っておりますので、まずはお気軽にご相談ください。',
-                        '最新の入庫車両はInstagramにて随時ご紹介しております。'
-                    ],
-                    isNew: false
-                },
-                {
-                    id: 7,
-                    date: '2026-10-10',
-                    title: '空き家管理・不動産売却の個別無料相談会を開催いたします',
-                    tags: ['不動産', 'お知らせ'],
-                    excerpt: '富田東の物件案内所にて、不動産の売買・空き家活用に関する個別無料相談を随時受け付けております。',
-                    content: [
-                        '「所有している土地や家の売却相場を知りたい」「空き家の管理に困っている」といったお悩みに、丁寧にお応えする個別相談を受け付けております。',
-                        'ご予約のうえご来店いただくとスムーズにご案内可能です。受付時間（10:00〜17:00）内にお電話、またはお問い合わせフォームよりご連絡ください。'
-                    ],
-                    isNew: false
-                },
-                {
-                    id: 8,
-                    date: '2026-09-28',
-                    title: '地域イベントへキッチンカーを出店いたしました',
-                    tags: ['キッチンカー', 'お知らせ'],
-                    excerpt: '先週末に開催された地域イベントへ出店し、多くのお客様にご来店いただきました。誠にありがとうございました。',
-                    content: [
-                        '先週末の地域イベントでは、たくさんの地域の皆さまにお立ち寄りいただき誠にありがとうございました。',
-                        'これからも「笑顔あふれる地域づくり」を目指し、各事業を通じて地域の皆さまとの繋がりを大切にしてまいります。'
-                    ],
-                    isNew: false
-                }
-            ];
-
-            // WordPress 連携時に差し替えるデータ取得層（初期は日付降順で最新順ソート）
-            function fetchNewsItems() {
-                return [...NEWS_MOCK_DATA].sort((a, b) => new Date(b.date) - new Date(a.date));
-            }
-
-            function escapeHtml(str) {
-                return String(str)
-                    .replace(/&/g, '&amp;')
-                    .replace(/</g, '&lt;')
-                    .replace(/>/g, '&gt;')
-                    .replace(/"/g, '&quot;')
-                    .replace(/'/g, '&#39;');
-            }
-
-            function formatNewsDate(isoDate) {
-                return isoDate.replace(/-/g, '.');
-            }
+            const { escapeHtml, formatDate: formatNewsDate, fetchAll: fetchNewsItems } = window.CanNews;
 
             const newsAllItems = fetchNewsItems();
             const INITIAL_VISIBLE_COUNT = 5;
@@ -1021,13 +845,31 @@
             const newsLoadMoreWrap = document.getElementById('newsLoadMoreWrap');
             const newsLoadMoreBtn = document.getElementById('newsLoadMoreBtn');
 
-            const newsModal = document.getElementById('newsModal');
-            const newsModalDate = document.getElementById('newsModalDate');
-            const newsModalTags = document.getElementById('newsModalTags');
-            const newsModalTitle = document.getElementById('newsModalTitle');
-            const newsModalBody = document.getElementById('newsModalBody');
-            const newsModalCloseIcon = document.getElementById('newsModalCloseIcon');
-            const newsModalCloseBtn = document.getElementById('newsModalCloseBtn');
+            // URL クエリ (?tag=...) からの初期タグ連携（詳細ページのタグリンクと連動）
+            function initTagFromUrl() {
+                const params = new URLSearchParams(window.location.search);
+                const requestedTag = params.get('tag');
+                if (!requestedTag) return;
+                const exists = newsAllItems.some(item => item.tags.includes(requestedTag));
+                if (exists) {
+                    newsState.selectedTag = requestedTag;
+                }
+            }
+
+            // タグ変更時に ?tag= クエリを安全に同期
+            function syncTagUrlParam() {
+                try {
+                    const url = new URL(window.location.href);
+                    if (newsState.selectedTag === 'all') {
+                        url.searchParams.delete('tag');
+                    } else {
+                        url.searchParams.set('tag', newsState.selectedTag);
+                    }
+                    window.history.replaceState(null, '', url.toString());
+                } catch (err) {
+                    // file:// 等で history API が制限される環境では無視
+                }
+            }
 
             // 全記事からタグ一覧と件数を集計
             function getAllTagsWithCount() {
@@ -1104,6 +946,7 @@
                             newsState.selectedTag = (newsState.selectedTag === clickedTag) ? 'all' : clickedTag;
                         }
                         newsState.visibleCount = INITIAL_VISIBLE_COUNT;
+                        syncTagUrlParam();
                         renderNewsSection();
                     });
                 });
@@ -1154,6 +997,7 @@
 
                 const visibleItems = filtered.slice(0, newsState.visibleCount);
                 newsList.innerHTML = visibleItems.map(item => {
+                    const detailUrl = `./news-detail.html?id=${encodeURIComponent(item.id)}`;
                     const tagsHtml = item.tags.map(tag => {
                         const isSelected = newsState.selectedTag === tag;
                         const badgeClass = isSelected
@@ -1161,7 +1005,7 @@
                             : 'bg-orange-50/80 text-brand-orange border-orange-100 hover:bg-brand-orange hover:text-white';
                         return `
                             <button type="button" data-inline-tag="${escapeHtml(tag)}"
-                                class="news-inline-tag inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold border transition ${badgeClass}">
+                                class="news-inline-tag relative z-10 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold border transition ${badgeClass}">
                                 #${escapeHtml(tag)}
                             </button>
                         `;
@@ -1172,8 +1016,7 @@
                         : '';
 
                     return `
-                        <article data-news-id="${item.id}" tabindex="0" role="button"
-                            class="news-card group p-5 md:p-6 hover:bg-orange-50/30 transition cursor-pointer flex items-center justify-between gap-4 news-item-animate focus:outline-none focus:bg-orange-50/40">
+                        <article class="news-card relative group p-5 md:p-6 hover:bg-orange-50/30 transition flex items-center justify-between gap-4 news-item-animate">
                             <div class="flex-1 min-w-0">
                                 <div class="flex flex-wrap items-center gap-2 mb-2">
                                     <time class="text-xs md:text-sm font-medium text-gray-500 tabular-nums">${formatNewsDate(item.date)}</time>
@@ -1181,7 +1024,9 @@
                                     <div class="flex flex-wrap gap-1.5">${tagsHtml}</div>
                                 </div>
                                 <h4 class="text-base md:text-lg font-bold text-gray-900 group-hover:text-brand-orange transition leading-snug">
-                                    ${escapeHtml(item.title)}
+                                    <a href="${detailUrl}" class="after:content-[''] after:absolute after:inset-0 focus:outline-none">
+                                        ${escapeHtml(item.title)}
+                                    </a>
                                 </h4>
                                 <p class="text-xs md:text-sm text-gray-600 mt-1.5 line-clamp-2 leading-relaxed">
                                     ${escapeHtml(item.excerpt)}
@@ -1194,26 +1039,16 @@
                     `;
                 }).join('');
 
-                // 記事内のタグクリックでそのまま絞り込み
+                // 記事内のタグクリックでページ遷移せずそのまま絞り込み
                 newsList.querySelectorAll('.news-inline-tag').forEach(tagBtn => {
                     tagBtn.addEventListener('click', (e) => {
+                        e.preventDefault();
                         e.stopPropagation();
                         const tag = tagBtn.getAttribute('data-inline-tag');
                         newsState.selectedTag = (newsState.selectedTag === tag) ? 'all' : tag;
                         newsState.visibleCount = INITIAL_VISIBLE_COUNT;
+                        syncTagUrlParam();
                         renderNewsSection();
-                    });
-                });
-
-                // 記事クリック・Enterキーで詳細モーダルを開く
-                newsList.querySelectorAll('.news-card').forEach(card => {
-                    const id = Number(card.getAttribute('data-news-id'));
-                    card.addEventListener('click', () => openNewsModal(id));
-                    card.addEventListener('keydown', (e) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                            e.preventDefault();
-                            openNewsModal(id);
-                        }
                     });
                 });
 
@@ -1235,51 +1070,8 @@
                 newsState.visibleCount = INITIAL_VISIBLE_COUNT;
                 newsSearchInput.value = '';
                 newsSearchClear.classList.add('hidden');
+                syncTagUrlParam();
                 renderNewsSection();
-            }
-
-            // モーダル制御
-            function openNewsModal(id) {
-                const item = newsAllItems.find(n => n.id === id);
-                if (!item) return;
-
-                newsModalDate.textContent = formatNewsDate(item.date);
-                newsModalTitle.textContent = item.title;
-                newsModalTags.innerHTML = item.tags.map(tag => `
-                    <button type="button" data-modal-tag="${escapeHtml(tag)}"
-                        class="news-modal-tag inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-orange-50 text-brand-orange border border-orange-100 hover:bg-brand-orange hover:text-white transition">
-                        #${escapeHtml(tag)}
-                    </button>
-                `).join('');
-
-                const paragraphsHtml = item.content.map(p => `<p>${escapeHtml(p)}</p>`).join('');
-                const linkHtml = item.link
-                    ? `<div class="pt-3"><a href="${escapeHtml(item.link.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center bg-brand-orange text-white text-sm font-bold px-6 py-2.5 rounded-full shadow-sm hover:bg-orange-600 transition">${escapeHtml(item.link.label)}<i data-lucide="external-link" class="w-4 h-4 ml-2"></i></a></div>`
-                    : '';
-
-                newsModalBody.innerHTML = paragraphsHtml + linkHtml;
-
-                newsModalTags.querySelectorAll('.news-modal-tag').forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        const tag = btn.getAttribute('data-modal-tag');
-                        closeNewsModal();
-                        newsState.selectedTag = tag;
-                        newsState.visibleCount = INITIAL_VISIBLE_COUNT;
-                        renderNewsSection();
-                        document.getElementById('news').scrollIntoView({ behavior: 'smooth' });
-                    });
-                });
-
-                newsModal.classList.remove('hidden');
-                newsModal.classList.add('flex');
-                document.body.style.overflow = 'hidden';
-                if (window.lucide) lucide.createIcons();
-            }
-
-            function closeNewsModal() {
-                newsModal.classList.add('hidden');
-                newsModal.classList.remove('flex');
-                document.body.style.overflow = '';
             }
 
             newsSearchInput.addEventListener('input', (e) => {
@@ -1305,18 +1097,8 @@
                 renderNewsSection();
             });
 
-            newsModalCloseIcon.addEventListener('click', closeNewsModal);
-            newsModalCloseBtn.addEventListener('click', closeNewsModal);
-            newsModal.addEventListener('click', (e) => {
-                if (e.target === newsModal) closeNewsModal();
-            });
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape' && !newsModal.classList.contains('hidden')) {
-                    closeNewsModal();
-                }
-            });
-
-            // 初回描画（最新順で表示）
+            // 初回描画（URLタグ指定があれば反映し、なければ最新順で表示）
+            initTagFromUrl();
             renderNewsSection();
         });
     </script>
