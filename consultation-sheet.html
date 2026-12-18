@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>お住まい相談シート（賃貸・売買） | お知らせ | 株式会社キャン</title>
+    <link rel="icon" href="./image/logo.png">
+    <link rel="apple-touch-icon" href="./image/logo.png">
+    <meta name="description" content="株式会社キャン（キャンビレッジ開発）のお住まい相談シート（賃貸・売買）フォームページです。あなたにぴったりのお家を一緒に見つけるために、今の暮らしやこれからのことを書ける範囲でお聞かせください。">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-orange': '#E86C4F',
+                        'brand-green': '#4A7c59',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+        }
+        .font-serif {
+            font-family: 'Noto Serif JP', serif;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        .nav-link.active {
+            color: #E86C4F;
+            font-weight: 700;
+        }
+        header.scrolled {
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        header, header > div {
+            transition: all 0.3s ease;
+        }
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .sheet-fade-in {
+            animation: fadeUp 0.4s ease-out forwards;
+        }
+        /* チェック・ラジオのピル選択スタイル */
+        .choice-input:checked + .choice-pill {
+            background-color: #E86C4F;
+            border-color: #E86C4F;
+            color: #ffffff;
+            box-shadow: 0 2px 6px rgba(232, 108, 79, 0.28);
+        }
+        .choice-input-green:checked + .choice-pill {
+            background-color: #4A7c59;
+            border-color: #4A7c59;
+            color: #ffffff;
+            box-shadow: 0 2px 6px rgba(74, 124, 89, 0.25);
+        }
+        /* 印刷用スタイル */
+        @media print {
+            header, footer, .no-print {
+                display: none !important;
+            }
+            body {
+                background: #ffffff !important;
+            }
+            main {
+                padding-top: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased flex flex-col min-h-screen">
+
+    <!-- 共通固定ヘッダー -->
+    <header class="bg-white/95 backdrop-blur-sm shadow-sm fixed w-full z-50 transition-all duration-300 h-20 flex items-center">
+        <div class="w-full max-w-[1920px] mx-auto px-4 lg:px-10 h-20 flex items-center justify-between relative transition-all duration-300">
+            <a href="./index.html" class="flex items-center group flex-shrink-0 mr-4">
+                <img src="./image/logo.png"
+                     alt="株式会社キャン キャンビレッジ開発"
+                     class="h-14 w-auto object-contain group-hover:opacity-80 transition">
+                <span class="ml-3 text-lg font-bold text-gray-800 group-hover:opacity-80 transition">
+                    株式会社キャン
+                </span>
+            </a>
+
+            <nav class="hidden lg:flex flex-1 justify-center items-center space-x-8 text-sm font-medium text-gray-600 whitespace-nowrap">
+                <a href="./index.html#home" class="nav-link hover:text-brand-orange transition duration-300">ホーム</a>
+                <a href="./index.html#news" class="nav-link active hover:text-brand-orange transition duration-300">お知らせ</a>
+                <a href="./index.html#philosophy" class="nav-link hover:text-brand-orange transition duration-300">理念・メッセージ</a>
+                <a href="./index.html#real-estate" class="nav-link hover:text-brand-orange transition duration-300">不動産事業</a>
+                <a href="./index.html#other-works" class="nav-link hover:text-brand-orange transition duration-300">その他の事業</a>
+                <a href="./index.html#company" class="nav-link hover:text-brand-orange transition duration-300">会社概要</a>
+            </nav>
+
+            <div class="hidden lg:flex items-center space-x-5 flex-shrink-0 ml-4">
+                <div class="flex flex-col items-end">
+                    <span class="text-[10px] text-gray-500 font-bold tracking-widest">受付 10:00-17:00</span>
+                    <a href="tel:0249548325" class="flex items-center text-gray-800 hover:text-brand-orange font-bold text-xl leading-none transition duration-300 group">
+                        <i data-lucide="phone" class="w-5 h-5 mr-1 group-hover:text-brand-orange transition duration-300"></i>
+                        024-954-8325
+                    </a>
+                </div>
+                <a href="./index.html#contact" class="bg-brand-orange text-white px-6 py-2.5 rounded-full text-sm font-bold hover:bg-orange-600 transition shadow-md flex items-center whitespace-nowrap">
+                    <i data-lucide="mail" class="w-4 h-4 mr-2"></i>
+                    お問い合わせ
+                </a>
+            </div>
+
+            <button type="button" aria-label="メニューを開く" class="lg:hidden text-gray-700 p-2 hover:bg-gray-100 rounded-md transition" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                <i data-lucide="menu" class="w-7 h-7"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 absolute top-full left-0 w-full shadow-xl z-40">
+            <div class="container mx-auto px-4 py-6 flex flex-col space-y-4">
+                <a href="./index.html#home" class="block py-3 hover:text-brand-orange border-b border-gray-100 font-bold text-gray-700">ホーム</a>
+                <a href="./index.html#news" class="block py-3 text-brand-orange border-b border-gray-100 font-bold">お知らせ</a>
+                <a href="./index.html#philosophy" class="block py-3 hover:text-brand-orange border-b border-gray-100 font-bold text-gray-700">理念・メッセージ</a>
+                <a href="./index.html#real-estate" class="block py-3 hover:text-brand-orange border-b border-gray-100 font-bold text-gray-700">不動産事業</a>
+                <a href="./index.html#other-works" class="block py-3 hover:text-brand-orange border-b border-gray-100 font-bold text-gray-700">その他の事業</a>
+                <a href="./index.html#company" class="block py-3 hover:text-brand-orange mb-4 font-bold text-gray-700">会社概要</a>
+
+                <div class="bg-gray-50 p-4 rounded-xl">
+                    <p class="text-center text-xs text-gray-500 mb-2">受付時間 10:00-17:00</p>
+                    <div class="grid grid-cols-2 gap-3">
+                        <a href="tel:0249548325" class="flex items-center justify-center bg-white border border-gray-200 py-3 rounded-lg text-gray-800 font-bold hover:bg-gray-100 shadow-sm hover:text-brand-orange transition">
+                            <i data-lucide="phone" class="w-4 h-4 mr-2 text-brand-orange"></i> 電話
+                        </a>
+                        <a href="./index.html#contact" class="flex items-center justify-center bg-brand-orange text-white py-3 rounded-lg font-bold hover:bg-orange-600 shadow-md">
+                            <i data-lucide="mail" class="w-4 h-4 mr-2"></i> メール
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- パンくずリスト -->
+    <div class="pt-20 bg-white border-b border-gray-100 no-print">
+        <div class="container mx-auto px-4 max-w-4xl py-3.5">
+            <nav aria-label="パンくずリスト" class="flex items-center text-xs md:text-sm text-gray-500 overflow-hidden">
+                <a href="./index.html" class="hover:text-brand-orange transition flex-shrink-0">ホーム</a>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5 mx-2 text-gray-300 flex-shrink-0"></i>
+                <a href="./index.html#news" class="hover:text-brand-orange transition flex-shrink-0">お知らせ</a>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5 mx-2 text-gray-300 flex-shrink-0"></i>
+                <span class="text-gray-700 font-medium truncate">お住まい相談シート（賃貸・売買）</span>
+            </nav>
+        </div>
+    </div>
+
+    <!-- メインコンテンツ -->
+    <main class="flex-1 py-10 md:py-16">
+        <div class="container mx-auto px-4 max-w-4xl sheet-fade-in">
+
+            <!-- 記事ヘッダーカード -->
+            <div class="bg-white rounded-3xl shadow-sm border border-gray-100 p-6 md:p-10 mb-8">
+                <div class="flex flex-wrap items-center gap-2 mb-4 no-print">
+                    <time class="inline-flex items-center text-xs md:text-sm font-medium text-gray-500 tabular-nums">
+                        <i data-lucide="calendar" class="w-4 h-4 mr-1.5 text-brand-orange"></i>2026.12.18
+                    </time>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider bg-brand-green text-white">NEW</span>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-orange-100 text-brand-orange">
+                        <i data-lucide="clipboard-list" class="w-3.5 h-3.5 mr-1"></i>相談フォーム
+                    </span>
+                    <a href="./index.html?tag=%E4%B8%8D%E5%8B%95%E7%94%A3#news" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-orange-50 text-brand-orange border border-orange-100 hover:bg-brand-orange hover:text-white transition">#不動産</a>
+                    <a href="./index.html?tag=%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B#news" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-orange-50 text-brand-orange border border-orange-100 hover:bg-brand-orange hover:text-white transition">#お知らせ</a>
+                </div>
+
+                <h1 class="text-2xl md:text-4xl font-serif font-bold text-gray-900 mb-4 leading-snug">
+                    お住まい相談シート（賃貸・売買）
+                </h1>
+                <p class="text-sm md:text-base text-gray-700 leading-relaxed mb-6">
+                    あなたにぴったりのお家を一緒に見つけるために、今の暮らしやこれからのことを教えてください。<strong class="text-brand-orange">書ける範囲で大丈夫です。</strong>
+                </p>
+
+                <div class="bg-orange-50/60 border-l-4 border-brand-orange rounded-r-xl p-4 md:p-5 text-xs md:text-sm text-gray-700 leading-relaxed no-print">
+                    <p class="flex items-start">
+                        <i data-lucide="heart-handshake" class="w-4 h-4 mr-2 mt-0.5 text-brand-orange flex-shrink-0"></i>
+                        <span>必須項目は「お名前」と「ご連絡先」のみです。まだ決まっていないことや迷っていることがあれば、空欄のままでも構いません。お気軽にお聞かせください。</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- フォーム本体 -->
+            <form id="consultationForm" class="space-y-8" novalidate>
+
+                <!-- セクションA：お名前・ご連絡先 -->
+                <section class="bg-white rounded-3xl shadow-sm border border-gray-100 p-6 md:p-10">
+                    <div class="flex items-center mb-6 pb-4 border-b border-gray-100">
+                        <span class="w-1.5 h-7 bg-brand-orange rounded-full mr-3"></span>
+                        <div>
+                            <span class="text-[11px] font-bold tracking-widest uppercase text-brand-orange block">Basic Info</span>
+                            <h2 class="text-xl md:text-2xl font-serif font-bold text-gray-900">お名前・ご連絡先</h2>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="csName" class="block text-sm font-bold text-gray-700 mb-2">
+                                お名前 <span class="text-red-500 text-xs ml-1">*必須</span>
+                            </label>
+                            <input type="text" id="csName" name="name" required placeholder="山田 太郎"
+                                   class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none transition text-sm md:text-base">
+                            <p id="csNameError" class="hidden text-xs text-red-500 font-medium mt-1.5">お名前をご入力ください。</p>
+                        </div>
+
+                        <div>
+                            <label for="csContact" class="block text-sm font-bold text-gray-700 mb-2">
+                                ご連絡先（お電話またはメール） <span class="text-red-500 text-xs ml-1">*必須</span>
+                            </label>
+                            <input type="text" id="csContact" name="contact" required placeholder="090-1234-5678 / example@email.com"
+                                   class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none transition text-sm md:text-base">
+                            <p id="csContactError" class="hidden text-xs text-red-500 font-medium mt-1.5">ご連絡先をご入力ください。</p>
+                        </div>
+
+                        <div>
+                            <label for="csDate" class="block text-sm font-bold text-gray-700 mb-2">ご記入日</label>
+                            <input type="date" id="csDate" name="date"
+                                   class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none transition text-sm md:text-base">
+                        </div>
+
+                        <div>
+                            <span class="block text-sm font-bold text-gray-700 mb-2">ご相談の種類（表示する質問を切り替えられます）</span>
+                            <div class="grid grid-cols-3 gap-2" role="radiogroup" aria-label="ご相談の種類">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="consultationType" value="rent" class="sr-only choice-input-green">
+                                    <span class="choice-pill block text-center py-3 px-2 rounded-xl border border-gray-200 bg-white text-gray-700 font-bold text-xs md:text-sm hover:border-brand-green transition">
+                                        賃貸
+                                    </span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="consultationType" value="buy" class="sr-only choice-input">
+                                    <span class="choice-pill block text-center py-3 px-2 rounded-xl border border-gray-200 bg-white text-gray-700 font-bold text-xs md:text-sm hover:border-brand-orange transition">
+                                        売買
+                                    </span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="consultationType" value="both" checked class="sr-only choice-input">
+                                    <span class="choice-pill block text-center py-3 px-2 rounded-xl border border-gray-200 bg-white text-gray-700 font-bold text-xs md:text-sm hover:border-brand-orange transition">
+                                        どちらも
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- セクションB：共通の質問（賃貸・売買どちらも） -->
+                <section class="bg-white rounded-3xl shadow-sm border border-gray-100 p-6 md:p-10">
+                    <div class="flex items-center mb-2">
+                        <span class="w-1.5 h-7 bg-brand-orange rounded-full mr-3"></span>
+                        <div>
+                            <span class="text-[11px] font-bold tracking-widest uppercase text-brand-orange block">Common Questions</span>
+                            <h2 class="text-xl md:text-2xl font-serif font-bold text-gray-900">共通の質問（賃貸・売買どちらも）</h2>
+                        </div>
+                    </div>
+                    <p class="text-xs md:text-sm text-gray-500 mb-8 pl-4">思い浮かぶことから、書ける範囲でお気軽にご記入ください。</p>
+
+                    <div class="space-y-8">
+                        <!-- 1. 今の住まいについて -->
+                        <div class="pb-7 border-b border-gray-100">
+                            <label for="q1CurrentHome" class="flex items-center gap-3 mb-2 cursor-pointer">
+                                <span class="w-7 h-7 rounded-full bg-orange-50 text-brand-orange font-bold text-xs flex items-center justify-center flex-shrink-0">1</span>
+                                <span class="text-base md:text-lg font-serif font-bold text-gray-900">今の住まいについて</span>
+                            </label>
+                            <p class="text-xs md:text-sm text-gray-600 mb-3 pl-10">現在のお住まいの良い点や、気になっていること・お困りごとがあれば教えてください。</p>
+                            <div class="pl-0 md:pl-10">
+                                <textarea id="q1CurrentHome" name="q1CurrentHome" rows="3" placeholder="例：収納がもう少しほしい、冬場の寒さが気になっている、今の環境自体は気に入っている など"
+                                          class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none transition text-sm md:text-base"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- 2. お家での過ごし方 -->
+                        <div class="pb-7 border-b border-gray-100">
+                            <label for="q2HomeTime" class="flex items-center gap-3 mb-2 cursor-pointer">
+                                <span class="w-7 h-7 rounded-full bg-orange-50 text-brand-orange font-bold text-xs flex items-center justify-center flex-shrink-0">2</span>
+                                <span class="text-base md:text-lg font-serif font-bold text-gray-900">お家での過ごし方</span>
+                            </label>
+                            <p class="text-xs md:text-sm text-gray-600 mb-3 pl-10">お休みの日は、お家でどう過ごしたいですか？</p>
+                            <div class="pl-0 md:pl-10">
+                                <textarea id="q2HomeTime" name="q2HomeTime" rows="3" placeholder="例：日当たりの良いリビングでのんびり映画を見たい、庭でガーデニングやBBQを楽しみたい など"
+                                          class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none transition text-sm md:text-base"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- 3. ご家族・ペット -->
+                        <div class="pb-7 border-b border-gray-100">
+                            <label for="q3FamilyPets" class="flex items-center gap-3 mb-2 cursor-pointer">
+                                <span class="w-7 h-7 rounded-full bg-orange-50 text-brand-orange font-bold text-xs flex items-center justify-center flex-shrink-0">3</span>
+                                <span class="text-base md:text-lg font-serif font-bold text-gray-900">ご家族・ペット</span>
+                            </label>
+                            <p class="text-xs md:text-sm text-gray-600 mb-3 pl-10">一緒に住まれるご家族の人数や構成、ペットの有無（種類など）を教えてください。</p>
+                            <div class="pl-0 md:pl-10">
+                                <textarea id="q3FamilyPets" name="q3FamilyPets" rows="3" placeholder="例：夫婦と子ども1人（小学生）、小型犬1匹と一緒に暮らしています など"
+                                          class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none transition text-sm md:text-base"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- 4. 大切な場所 -->
+                        <div class="pb-7 border-b border-gray-100">
+                            <label for="q4ImportantPlaces" class="flex items-center gap-3 mb-2 cursor-pointer">
+                                <span class="w-7 h-7 rounded-full bg-orange-50 text-brand-orange font-bold text-xs flex items-center justify-center flex-shrink-0">4</span>
+                                <span class="text-base md:text-lg font-serif font-bold text-gray-900">大切な場所</span>
+                            </label>
+                            <p class="text-xs md:text-sm text-gray-600 mb-3 pl-10">通勤・通学、病院、お買い物など、近くにあると安心な場所はどこですか？</p>
+                            <div class="pl-0 md:pl-10">
+                                <textarea id="q4ImportantPlaces" name="q4ImportantPlaces" rows="3" placeholder="例：郡山駅方面への通勤、小学校区、スーパーやドラッグストアが車で5分圏内 など"
+                                          class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none transition text-sm md:text-base"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- 5. これからの暮らし -->
+                        <div class="pb-7 border-b border-gray-100">
+                            <label for="q5FutureLife" class="flex items-center gap-3 mb-2 cursor-pointer">
+                                <span class="w-7 h-7 rounded-full bg-orange-50 text-brand-orange font-bold text-xs flex items-center justify-center flex-shrink-0">5</span>
+                                <span class="text-base md:text-lg font-serif font-bold text-gray-900">これからの暮らし</span>
+                            </label>
+                            <p class="text-xs md:text-sm text-gray-600 mb-3 pl-10">新しいお家で叶えたい暮らしや、これから楽しみにしていることを教えてください。</p>
+                            <div class="pl-0 md:pl-10">
+                                <textarea id="q5FutureLife" name="q5FutureLife" rows="3" placeholder="例：子どもがのびのび育つ環境、趣味の部屋を持ちたい、将来を見据えて平屋で暮らしたい など"
+                                          class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none transition text-sm md:text-base"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- 6. お家で一番大切にしたいこと -->
+                        <div class="pb-7 border-b border-gray-100">
+                            <label for="q6PriorityNote" class="flex items-center gap-3 mb-2 cursor-pointer">
+                                <span class="w-7 h-7 rounded-full bg-orange-50 text-brand-orange font-bold text-xs flex items-center justify-center flex-shrink-0">6</span>
+                                <span class="text-base md:text-lg font-serif font-bold text-gray-900">お家で一番大切にしたいこと</span>
+                            </label>
+                            <p class="text-xs md:text-sm text-gray-600 mb-3 pl-10">日当たり、静かさ、広さ、収納、家賃・価格など、一番大切にしたいことを教えてください。</p>
+                            <div class="pl-0 md:pl-10 space-y-3">
+                                <div class="flex flex-wrap gap-2">
+                                    <label class="cursor-pointer"><input type="checkbox" name="q6Priorities" value="日当たり" class="sr-only choice-input"><span class="choice-pill inline-block px-3.5 py-1.5 rounded-full border border-gray-200 bg-white text-xs md:text-sm font-medium text-gray-700 hover:border-brand-orange transition">日当たり</span></label>
+                                    <label class="cursor-pointer"><input type="checkbox" name="q6Priorities" value="静かさ" class="sr-only choice-input"><span class="choice-pill inline-block px-3.5 py-1.5 rounded-full border border-gray-200 bg-white text-xs md:text-sm font-medium text-gray-700 hover:border-brand-orange transition">静かさ</span></label>
+                                    <label class="cursor-pointer"><input type="checkbox" name="q6Priorities" value="広さ" class="sr-only choice-input"><span class="choice-pill inline-block px-3.5 py-1.5 rounded-full border border-gray-200 bg-white text-xs md:text-sm font-medium text-gray-700 hover:border-brand-orange transition">広さ</span></label>
+                                    <label class="cursor-pointer"><input type="checkbox" name="q6Priorities" value="収納" class="sr-only choice-input"><span class="choice-pill inline-block px-3.5 py-1.5 rounded-full border border-gray-200 bg-white text-xs md:text-sm font-medium text-gray-700 hover:border-brand-orange transition">収納</span></label>
+                                    <label class="cursor-pointer"><input type="checkbox" name="q6Priorities" value="家賃・価格" class="sr-only choice-input"><span class="choice-pill inline-block px-3.5 py-1.5 rounded-full border border-gray-200 bg-white text-xs md:text-sm font-medium text-gray-700 hover:border-brand-orange transition">家賃・価格</span></label>
+                                    <label class="cursor-pointer"><input type="checkbox" name="q6Priorities" value="立地・アクセス" class="sr-only choice-input"><span class="choice-pill inline-block px-3.5 py-1.5 rounded-full border border-gray-200 bg-white text-xs md:text-sm font-medium text-gray-700 hover:border-brand-orange transition">立地・アクセス</span></label>
+                                    <label class="cursor-pointer"><input type="checkbox" name="q6Priorities" value="駐車場" class="sr-only choice-input"><span class="choice-pill inline-block px-3.5 py-1.5 rounded-full border border-gray-200 bg-white text-xs md:text-sm font-medium text-gray-700 hover:border-brand-orange transition">駐車場</span></label>
+                                </div>
+                                <textarea id="q6PriorityNote" name="q6PriorityNote" rows="2" placeholder="そのほか大切にしたい条件や優先順位などがあればご記入ください"
+                                          class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none transition text-sm md:text-base"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- 7. 引っ越しの不安 -->
+                        <div class="pb-7 border-b border-gray-100">
+                            <label for="q7Worries" class="flex items-center gap-3 mb-2 cursor-pointer">
+                                <span class="w-7 h-7 rounded-full bg-orange-50 text-brand-orange font-bold text-xs flex items-center justify-center flex-shrink-0">7</span>
+                                <span class="text-base md:text-lg font-serif font-bold text-gray-900">引っ越しの不安</span>
+                            </label>
+                            <p class="text-xs md:text-sm text-gray-600 mb-3 pl-10">引っ越しについて、不安なことや心配なことはありますか？</p>
+                            <div class="pl-0 md:pl-10">
+                                <textarea id="q7Worries" name="q7Worries" rows="3" placeholder="例：初期費用や手続きの流れがよく分からない、希望エリアの治安や雪の多さが気になる など"
+                                          class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none transition text-sm md:text-base"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- 8. ご自由にどうぞ -->
+                        <div>
+                            <label for="q8FreeNote" class="flex items-center gap-3 mb-2 cursor-pointer">
+                                <span class="w-7 h-7 rounded-full bg-orange-50 text-brand-orange font-bold text-xs flex items-center justify-center flex-shrink-0">8</span>
+                                <span class="text-base md:text-lg font-serif font-bold text-gray-900">ご自由にどうぞ</span>
+                            </label>
+                            <p class="text-xs md:text-sm text-gray-600 mb-3 pl-10">ほかに話しておきたいことがあれば、なんでもお書きください。</p>
+                            <div class="pl-0 md:pl-10">
+                                <textarea id="q8FreeNote" name="q8FreeNote" rows="4" placeholder="どんな些細なことでも構いません。お気軽にご記入ください。"
+                                          class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none transition text-sm md:text-base"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- セクションC：賃貸のお客様向け -->
+                <section id="rentSection" class="bg-white rounded-3xl shadow-sm border border-gray-100 border-t-4 border-t-brand-green p-6 md:p-10">
+                    <div class="flex items-center justify-between flex-wrap gap-2 mb-6 pb-4 border-b border-gray-100">
+                        <div class="flex items-center">
+                            <span class="w-9 h-9 rounded-full bg-green-50 text-brand-green flex items-center justify-center mr-3 flex-shrink-0">
+                                <i data-lucide="key-round" class="w-5 h-5"></i>
+                            </span>
+                            <div>
+                                <span class="text-[11px] font-bold tracking-widest uppercase text-brand-green block">For Rent</span>
+                                <h2 class="text-xl md:text-2xl font-serif font-bold text-gray-900">賃貸のお客様向け</h2>
+                            </div>
+                        </div>
+                        <span class="text-xs font-bold text-brand-green bg-green-50 px-3 py-1 rounded-full">賃貸をご検討の方</span>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div>
+                            <label for="rentBudget" class="block text-sm md:text-base font-bold text-gray-800 mb-2">
+                                ご希望の家賃（管理費込み）はいくらくらいですか？
+                            </label>
+                            <input type="text" id="rentBudget" name="rentBudget" placeholder="例：月5〜6万円くらいまで"
+                                   class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:ring-2 focus:ring-brand-green focus:border-transparent outline-none transition text-sm md:text-base">
+                        </div>
+
+                        <div>
+                            <label for="rentMoveIn" class="block text-sm md:text-base font-bold text-gray-800 mb-2">
+                                入居したい時期はいつ頃ですか？
+                            </label>
+                            <input type="text" id="rentMoveIn" name="rentMoveIn" placeholder="例：来春（3〜4月頃）、良い物件があればすぐにでも など"
+                                   class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:ring-2 focus:ring-brand-green focus:border-transparent outline-none transition text-sm md:text-base">
+                        </div>
+
+                        <div>
+                            <label for="rentPeriod" class="block text-sm md:text-base font-bold text-gray-800 mb-2">
+                                契約期間の希望や、何年くらい住む予定かを教えてください。
+                            </label>
+                            <textarea id="rentPeriod" name="rentPeriod" rows="2" placeholder="例：転勤のため2〜3年ほど、長く住める場所を探している など"
+                                      class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:ring-2 focus:ring-brand-green focus:border-transparent outline-none transition text-sm md:text-base"></textarea>
+                        </div>
+
+                        <div>
+                            <label for="rentInitialCost" class="block text-sm md:text-base font-bold text-gray-800 mb-2">
+                                敷金・礼金、初期費用で気になることはありますか？
+                            </label>
+                            <textarea id="rentInitialCost" name="rentInitialCost" rows="2" placeholder="例：できるだけ初期費用を抑えたい、合計でいくらくらいかかるか知りたい など"
+                                      class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:ring-2 focus:ring-brand-green focus:border-transparent outline-none transition text-sm md:text-base"></textarea>
+                        </div>
+
+                        <div>
+                            <span class="block text-sm md:text-base font-bold text-gray-800 mb-2">駐車場は何台必要ですか？</span>
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <label class="cursor-pointer"><input type="radio" name="rentParking" value="不要" class="sr-only choice-input-green"><span class="choice-pill inline-block px-4 py-2 rounded-full border border-gray-200 bg-white text-xs md:text-sm font-medium text-gray-700 hover:border-brand-green transition">不要</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="rentParking" value="1台" class="sr-only choice-input-green"><span class="choice-pill inline-block px-4 py-2 rounded-full border border-gray-200 bg-white text-xs md:text-sm font-medium text-gray-700 hover:border-brand-green transition">1台</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="rentParking" value="2台" class="sr-only choice-input-green"><span class="choice-pill inline-block px-4 py-2 rounded-full border border-gray-200 bg-white text-xs md:text-sm font-medium text-gray-700 hover:border-brand-green transition">2台</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="rentParking" value="3台以上" class="sr-only choice-input-green"><span class="choice-pill inline-block px-4 py-2 rounded-full border border-gray-200 bg-white text-xs md:text-sm font-medium text-gray-700 hover:border-brand-green transition">3台以上</span></label>
+                            </div>
+                            <input type="text" id="rentParkingNote" name="rentParkingNote" placeholder="補足（例：軽自動車1台と普通車1台、来客用があると嬉しい など）"
+                                   class="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:ring-2 focus:ring-brand-green focus:border-transparent outline-none transition text-xs md:text-sm">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- セクションD：売買のお客様向け -->
+                <section id="buySection" class="bg-white rounded-3xl shadow-sm border border-gray-100 border-t-4 border-t-brand-orange p-6 md:p-10">
+                    <div class="flex items-center justify-between flex-wrap gap-2 mb-6 pb-4 border-b border-gray-100">
+                        <div class="flex items-center">
+                            <span class="w-9 h-9 rounded-full bg-orange-50 text-brand-orange flex items-center justify-center mr-3 flex-shrink-0">
+                                <i data-lucide="home" class="w-5 h-5"></i>
+                            </span>
+                            <div>
+                                <span class="text-[11px] font-bold tracking-widest uppercase text-brand-orange block">For Sale / Buy</span>
+                                <h2 class="text-xl md:text-2xl font-serif font-bold text-gray-900">売買のお客様向け</h2>
+                            </div>
+                        </div>
+                        <span class="text-xs font-bold text-brand-orange bg-orange-50 px-3 py-1 rounded-full">購入・売却をご検討の方</span>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div>
+                            <label for="buyBudget" class="block text-sm md:text-base font-bold text-gray-800 mb-2">
+                                ご予算はいくらくらいですか？
+                            </label>
+                            <input type="text" id="buyBudget" name="buyBudget" placeholder="例：1,500〜2,000万円くらい、月々の支払い○万円以内 など"
+                                   class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none transition text-sm md:text-base">
+                        </div>
+
+                        <div>
+                            <span class="block text-sm md:text-base font-bold text-gray-800 mb-2">
+                                住宅ローンを使う予定はありますか？頭金はどのくらいですか？
+                            </span>
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <label class="cursor-pointer"><input type="radio" name="buyLoan" value="住宅ローン利用予定" class="sr-only choice-input"><span class="choice-pill inline-block px-4 py-2 rounded-full border border-gray-200 bg-white text-xs md:text-sm font-medium text-gray-700 hover:border-brand-orange transition">利用予定</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="buyLoan" value="現金購入予定" class="sr-only choice-input"><span class="choice-pill inline-block px-4 py-2 rounded-full border border-gray-200 bg-white text-xs md:text-sm font-medium text-gray-700 hover:border-brand-orange transition">現金購入</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="buyLoan" value="未定・相談したい" class="sr-only choice-input"><span class="choice-pill inline-block px-4 py-2 rounded-full border border-gray-200 bg-white text-xs md:text-sm font-medium text-gray-700 hover:border-brand-orange transition">未定・相談したい</span></label>
+                            </div>
+                            <input type="text" id="buyDownPayment" name="buyDownPayment" placeholder="頭金のご予定や資金計画の補足（例：頭金200万円ほど、事前審査から相談したい など）"
+                                   class="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none transition text-xs md:text-sm">
+                        </div>
+
+                        <div>
+                            <span class="block text-sm md:text-base font-bold text-gray-800 mb-2">
+                                新築・中古、一戸建て・マンション・土地のご希望はありますか？
+                            </span>
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <label class="cursor-pointer"><input type="checkbox" name="buyPropertyTypes" value="新築" class="sr-only choice-input"><span class="choice-pill inline-block px-3.5 py-1.5 rounded-full border border-gray-200 bg-white text-xs md:text-sm font-medium text-gray-700 hover:border-brand-orange transition">新築</span></label>
+                                <label class="cursor-pointer"><input type="checkbox" name="buyPropertyTypes" value="中古" class="sr-only choice-input"><span class="choice-pill inline-block px-3.5 py-1.5 rounded-full border border-gray-200 bg-white text-xs md:text-sm font-medium text-gray-700 hover:border-brand-orange transition">中古</span></label>
+                                <label class="cursor-pointer"><input type="checkbox" name="buyPropertyTypes" value="一戸建て" class="sr-only choice-input"><span class="choice-pill inline-block px-3.5 py-1.5 rounded-full border border-gray-200 bg-white text-xs md:text-sm font-medium text-gray-700 hover:border-brand-orange transition">一戸建て</span></label>
+                                <label class="cursor-pointer"><input type="checkbox" name="buyPropertyTypes" value="マンション" class="sr-only choice-input"><span class="choice-pill inline-block px-3.5 py-1.5 rounded-full border border-gray-200 bg-white text-xs md:text-sm font-medium text-gray-700 hover:border-brand-orange transition">マンション</span></label>
+                                <label class="cursor-pointer"><input type="checkbox" name="buyPropertyTypes" value="土地" class="sr-only choice-input"><span class="choice-pill inline-block px-3.5 py-1.5 rounded-full border border-gray-200 bg-white text-xs md:text-sm font-medium text-gray-700 hover:border-brand-orange transition">土地</span></label>
+                                <label class="cursor-pointer"><input type="checkbox" name="buyPropertyTypes" value="古民家" class="sr-only choice-input"><span class="choice-pill inline-block px-3.5 py-1.5 rounded-full border border-gray-200 bg-white text-xs md:text-sm font-medium text-gray-700 hover:border-brand-orange transition">古民家</span></label>
+                            </div>
+                            <input type="text" id="buyPropertyNote" name="buyPropertyNote" placeholder="補足（例：平屋希望、古民家再生に興味あり、土地60坪以上 など）"
+                                   class="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none transition text-xs md:text-sm">
+                        </div>
+
+                        <div>
+                            <label for="buyMoveIn" class="block text-sm md:text-base font-bold text-gray-800 mb-2">
+                                いつ頃までに住み始めたいですか？
+                            </label>
+                            <input type="text" id="buyMoveIn" name="buyMoveIn" placeholder="例：1年以内、子どもの入学までに、まずは情報収集から など"
+                                   class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none transition text-sm md:text-base">
+                        </div>
+
+                        <div>
+                            <span class="block text-sm md:text-base font-bold text-gray-800 mb-2">
+                                今のお住まいを売る予定はありますか？
+                            </span>
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <label class="cursor-pointer"><input type="radio" name="buySellCurrent" value="売却予定あり" class="sr-only choice-input"><span class="choice-pill inline-block px-4 py-2 rounded-full border border-gray-200 bg-white text-xs md:text-sm font-medium text-gray-700 hover:border-brand-orange transition">売却予定あり</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="buySellCurrent" value="売却予定なし" class="sr-only choice-input"><span class="choice-pill inline-block px-4 py-2 rounded-full border border-gray-200 bg-white text-xs md:text-sm font-medium text-gray-700 hover:border-brand-orange transition">売却予定なし</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="buySellCurrent" value="相談したい" class="sr-only choice-input"><span class="choice-pill inline-block px-4 py-2 rounded-full border border-gray-200 bg-white text-xs md:text-sm font-medium text-gray-700 hover:border-brand-orange transition">相談したい</span></label>
+                            </div>
+                            <input type="text" id="buySellNote" name="buySellNote" placeholder="補足（例：売却査定もお願いしたい、買い替えのタイミングを相談したい など）"
+                                   class="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none transition text-xs md:text-sm">
+                        </div>
+
+                        <div>
+                            <span class="block text-sm md:text-base font-bold text-gray-800 mb-2">
+                                リフォームやリノベーションのお考えはありますか？
+                            </span>
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <label class="cursor-pointer"><input type="radio" name="buyReform" value="検討している" class="sr-only choice-input"><span class="choice-pill inline-block px-4 py-2 rounded-full border border-gray-200 bg-white text-xs md:text-sm font-medium text-gray-700 hover:border-brand-orange transition">検討している</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="buyReform" value="予定なし" class="sr-only choice-input"><span class="choice-pill inline-block px-4 py-2 rounded-full border border-gray-200 bg-white text-xs md:text-sm font-medium text-gray-700 hover:border-brand-orange transition">予定なし</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="buyReform" value="相談したい" class="sr-only choice-input"><span class="choice-pill inline-block px-4 py-2 rounded-full border border-gray-200 bg-white text-xs md:text-sm font-medium text-gray-700 hover:border-brand-orange transition">相談したい</span></label>
+                            </div>
+                            <input type="text" id="buyReformNote" name="buyReformNote" placeholder="補足（例：水回りを綺麗にしたい、古民家リノベの費用感を知りたい など）"
+                                   class="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:border-transparent outline-none transition text-xs md:text-sm">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 送信アクションエリア -->
+                <div class="bg-white rounded-3xl shadow-sm border border-gray-100 p-6 md:p-8 text-center no-print">
+                    <p class="text-xs md:text-sm text-gray-500 mb-6">
+                        ご入力いただいた内容を確認画面でご覧いただけます。<br class="hidden sm:inline">
+                        （※現在はデザイン確認用のモックフォームのため、送信しても実際のメール送信は行われません）
+                    </p>
+                    <div class="flex flex-col-reverse sm:flex-row items-center justify-center gap-4">
+                        <button type="button" id="resetFormBtn"
+                                class="w-full sm:w-auto px-7 py-3.5 rounded-full border border-gray-300 text-gray-600 font-bold text-sm hover:bg-gray-50 transition inline-flex items-center justify-center">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4 mr-2"></i>入力をクリア
+                        </button>
+                        <button type="submit" id="confirmBtn"
+                                class="w-full sm:w-auto bg-brand-orange text-white font-bold text-base px-10 py-4 rounded-full shadow-lg hover:bg-orange-600 transition transform hover:-translate-y-0.5 inline-flex items-center justify-center">
+                            <i data-lucide="check-circle" class="w-5 h-5 mr-2"></i>入力内容を確認する
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- 送信完了画面（モック） -->
+            <section id="completeCard" class="hidden bg-white rounded-3xl shadow-sm border border-gray-100 p-6 md:p-12 sheet-fade-in">
+                <div class="text-center pb-8 border-b border-gray-100">
+                    <div class="w-16 h-16 bg-green-50 text-brand-green rounded-full flex items-center justify-center mx-auto mb-5">
+                        <i data-lucide="check" class="w-8 h-8"></i>
+                    </div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-orange-50 text-brand-orange text-xs font-bold mb-3">モック送信完了</span>
+                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 mb-3">ご相談シートを受け付けました</h2>
+                    <p class="text-sm md:text-base text-gray-600 leading-relaxed max-w-xl mx-auto">
+                        お住まい相談シートのご記入ありがとうございます。<br>
+                        担当者より確認のうえご連絡いたします。（※モック動作のため実際の送信は行われていません）
+                    </p>
+                </div>
+
+                <!-- 受付内容サマリー -->
+                <div class="py-8">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <h3 class="text-base md:text-lg font-bold text-gray-900 flex items-center">
+                            <i data-lucide="file-text" class="w-5 h-5 mr-2 text-brand-orange"></i>ご入力内容の控え
+                        </h3>
+                        <div class="flex flex-wrap gap-2 no-print">
+                            <button type="button" id="copySummaryBtn"
+                                    class="inline-flex items-center px-4 py-2 rounded-full border border-gray-200 bg-white text-xs md:text-sm font-bold text-gray-700 hover:border-brand-orange hover:text-brand-orange transition">
+                                <i data-lucide="copy" class="w-4 h-4 mr-1.5"></i><span>内容をコピー</span>
+                            </button>
+                            <button type="button" id="printSummaryBtn"
+                                    class="inline-flex items-center px-4 py-2 rounded-full border border-gray-200 bg-white text-xs md:text-sm font-bold text-gray-700 hover:border-brand-orange hover:text-brand-orange transition">
+                                <i data-lucide="printer" class="w-4 h-4 mr-1.5"></i>印刷する
+                            </button>
+                        </div>
+                    </div>
+                    <div id="completeSummaryBody" class="space-y-6"></div>
+                </div>
+
+                <div class="pt-6 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-center gap-4 no-print">
+                    <button type="button" id="newInputBtn"
+                            class="w-full sm:w-auto px-7 py-3 rounded-full border border-gray-300 text-gray-700 font-bold text-sm hover:bg-gray-50 transition inline-flex items-center justify-center">
+                        <i data-lucide="edit-3" class="w-4 h-4 mr-2"></i>もう一度入力する
+                    </button>
+                    <a href="./index.html#news"
+                       class="w-full sm:w-auto bg-brand-orange text-white font-bold text-sm px-8 py-3 rounded-full shadow-md hover:bg-orange-600 transition inline-flex items-center justify-center">
+                        <i data-lucide="arrow-left" class="w-4 h-4 mr-2"></i>お知らせ一覧へ戻る
+                    </a>
+                </div>
+            </section>
+
+            <!-- 記事下部ナビゲーション（他のお知らせと統一） -->
+            <div class="no-print">
+                <nav aria-label="前後の記事" class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div id="prevArticleSlot"></div>
+                    <div id="nextArticleSlot"></div>
+                </nav>
+
+                <div class="mt-8 text-center">
+                    <a href="./index.html#news" class="inline-flex items-center bg-white border-2 border-brand-orange text-brand-orange font-bold text-sm md:text-base px-8 py-3 rounded-full hover:bg-brand-orange hover:text-white transition shadow-sm">
+                        <i data-lucide="arrow-left" class="w-4 h-4 mr-2"></i>お知らせ一覧へ戻る
+                    </a>
+                </div>
+
+                <!-- 関連記事セクション -->
+                <section id="relatedNewsSection" class="hidden mt-14 pt-12 border-t border-gray-200">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <span class="text-brand-orange font-bold tracking-widest uppercase text-xs block mb-1">Related News</span>
+                            <h2 class="text-xl md:text-2xl font-bold text-gray-900">関連するお知らせ</h2>
+                        </div>
+                        <a href="./index.html#news" class="text-xs md:text-sm font-bold text-brand-orange hover:underline inline-flex items-center">
+                            一覧を見る<i data-lucide="chevron-right" class="w-4 h-4 ml-0.5"></i>
+                        </a>
+                    </div>
+                    <div id="relatedNewsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- 入力内容確認モーダル -->
+    <div id="confirmModal"
+         class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm no-print"
+         role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-2xl w-full max-h-[85vh] overflow-hidden flex flex-col">
+            <div class="px-6 md:px-8 pt-6 pb-4 border-b border-gray-100 flex items-center justify-between gap-4">
+                <div>
+                    <span class="text-[11px] font-bold tracking-widest uppercase text-brand-orange block">Confirmation</span>
+                    <h3 id="confirmModalTitle" class="text-lg md:text-xl font-bold text-gray-900">入力内容のご確認</h3>
+                </div>
+                <button type="button" id="confirmModalCloseIcon" aria-label="閉じる"
+                        class="p-2 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded-full transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="confirmModalBody" class="px-6 md:px-8 py-6 overflow-y-auto space-y-6 text-sm"></div>
+            <div class="px-6 md:px-8 py-4 border-t border-gray-100 bg-gray-50/70 flex flex-col-reverse sm:flex-row justify-end gap-3">
+                <button type="button" id="confirmBackBtn"
+                        class="px-6 py-2.5 rounded-full border border-gray-300 bg-white text-gray-700 text-sm font-bold hover:bg-gray-50 transition">
+                    戻って修正する
+                </button>
+                <button type="button" id="confirmSubmitBtn"
+                        class="px-7 py-2.5 rounded-full bg-brand-orange text-white text-sm font-bold shadow-md hover:bg-orange-600 transition inline-flex items-center justify-center">
+                    <i data-lucide="send" class="w-4 h-4 mr-2"></i>この内容で送信する（モック）
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 共通フッター -->
+    <footer class="bg-gray-900 text-white pt-12 md:pt-16 pb-8 border-t-4 border-brand-orange mt-auto">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <div class="lg:col-span-2">
+                    <h2 class="text-2xl md:text-3xl font-bold mb-4 flex items-center">
+                        <span class="text-brand-orange mr-2">Can</span> 株式会社キャン
+                    </h2>
+                    <p class="text-gray-400 text-sm mb-6">キャンビレッジ開発</p>
+                    <p class="text-gray-400 leading-relaxed mb-6 max-w-md text-sm md:text-base">
+                        地域に雇用を創出し、笑顔あふれる地域づくりを。<br>
+                        「綺麗」を基準に、不動産・美容・飲食・自動車など多角的に事業を展開しています。
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="https://www.instagram.com/can_can_0731/?igsh=NDRvY3I5NnZjMTNy&utm_source=qr#" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-brand-orange transition text-white">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="mailto:can.20250515@gmail.com" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-brand-orange transition text-white">
+                            <i data-lucide="mail" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-bold mb-4 border-b border-gray-700 pb-2">Links</h3>
+                    <ul class="space-y-3 text-gray-400 text-sm md:text-base">
+                        <li><a href="./index.html#home" class="hover:text-brand-orange transition">ホーム</a></li>
+                        <li><a href="./index.html#news" class="hover:text-brand-orange transition">お知らせ</a></li>
+                        <li><a href="./index.html#philosophy" class="hover:text-brand-orange transition">理念・代表メッセージ</a></li>
+                        <li><a href="./index.html#real-estate" class="hover:text-brand-orange transition">不動産事業</a></li>
+                        <li><a href="./index.html#other-works" class="hover:text-brand-orange transition">その他の事業</a></li>
+                        <li><a href="./index.html#company" class="hover:text-brand-orange transition">会社概要</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-bold mb-4 border-b border-gray-700 pb-2">Contact</h3>
+                    <ul class="space-y-4 text-gray-400 text-sm md:text-base">
+                        <li class="flex items-start">
+                            <i data-lucide="map-pin" class="w-5 h-5 mr-3 text-brand-orange flex-shrink-0 mt-0.5"></i>
+                            <span>〒963-8041<br>福島県郡山市富田東5-263</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-lucide="phone" class="w-5 h-5 mr-3 text-brand-orange flex-shrink-0"></i>
+                            <a href="tel:0249548325" class="hover:text-white transition">024-954-8325</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-lucide="clock" class="w-5 h-5 mr-3 text-brand-orange flex-shrink-0"></i>
+                            <span>10:00 - 17:00</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 text-center md:text-left">
+                <div class="flex flex-wrap gap-2 md:gap-4 mb-4 md:mb-0 justify-center">
+                    <span>建設業経営管理責任者</span>
+                    <span class="hidden md:inline">|</span>
+                    <span>宅地建物取引業免許証</span>
+                    <span class="hidden md:inline">|</span>
+                    <span>自動車商古物商許可</span>
+                    <span class="hidden md:inline">|</span>
+                    <span>美容師免許</span>
+                    <span class="hidden md:inline">|</span>
+                    <span>美容管理免許</span>
+                </div>
+                <p>© 2025 Can Co., Ltd. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./news-data.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const { escapeHtml, formatDate, fetchById, getAdjacent, getRelated, getArticleUrl } = window.CanNews;
+
+            // ヘッダーのスクロール時の伸縮
+            const header = document.querySelector('header');
+            const headerContainer = header.querySelector('div');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                    header.classList.replace('h-20', 'h-16');
+                    headerContainer.classList.replace('h-20', 'h-16');
+                } else {
+                    header.classList.remove('scrolled');
+                    header.classList.replace('h-16', 'h-20');
+                    headerContainer.classList.replace('h-16', 'h-20');
+                }
+            });
+
+            // 要素取得
+            const form = document.getElementById('consultationForm');
+            const csName = document.getElementById('csName');
+            const csContact = document.getElementById('csContact');
+            const csDate = document.getElementById('csDate');
+            const csNameError = document.getElementById('csNameError');
+            const csContactError = document.getElementById('csContactError');
+            const rentSection = document.getElementById('rentSection');
+            const buySection = document.getElementById('buySection');
+            const resetFormBtn = document.getElementById('resetFormBtn');
+
+            const confirmModal = document.getElementById('confirmModal');
+            const confirmModalBody = document.getElementById('confirmModalBody');
+            const confirmModalCloseIcon = document.getElementById('confirmModalCloseIcon');
+            const confirmBackBtn = document.getElementById('confirmBackBtn');
+            const confirmSubmitBtn = document.getElementById('confirmSubmitBtn');
+
+            const completeCard = document.getElementById('completeCard');
+            const completeSummaryBody = document.getElementById('completeSummaryBody');
+            const copySummaryBtn = document.getElementById('copySummaryBtn');
+            const printSummaryBtn = document.getElementById('printSummaryBtn');
+            const newInputBtn = document.getElementById('newInputBtn');
+
+            // ご記入日の初期値に本日の日付をセット
+            function setTodayDate() {
+                const now = new Date();
+                const yyyy = now.getFullYear();
+                const mm = String(now.getMonth() + 1).padStart(2, '0');
+                const dd = String(now.getDate()).padStart(2, '0');
+                csDate.value = `${yyyy}-${mm}-${dd}`;
+            }
+            setTodayDate();
+
+            // ご相談の種類（賃貸 / 売買 / どちらも）に応じたセクション表示切り替え
+            function updateConsultationSections() {
+                const selected = form.querySelector('input[name="consultationType"]:checked');
+                const mode = selected ? selected.value : 'both';
+                rentSection.classList.toggle('hidden', mode === 'buy');
+                buySection.classList.toggle('hidden', mode === 'rent');
+            }
+
+            form.querySelectorAll('input[name="consultationType"]').forEach(radio => {
+                radio.addEventListener('change', updateConsultationSections);
+            });
+            updateConsultationSections();
+
+            // 入力値の収集と構造化
+            function getCheckedValues(name) {
+                return Array.from(form.querySelectorAll(`input[name="${name}"]:checked`)).map(el => el.value);
+            }
+
+            function getRadioValue(name) {
+                const el = form.querySelector(`input[name="${name}"]:checked`);
+                return el ? el.value : '';
+            }
+
+            function combineSelectionAndNote(selectedText, noteText) {
+                const parts = [];
+                if (selectedText) parts.push(selectedText);
+                if (noteText && noteText.trim()) parts.push(noteText.trim());
+                return parts.join(' / ');
+            }
+
+            function collectConsultationPayload() {
+                const typeValue = getRadioValue('consultationType') || 'both';
+                const typeLabels = { rent: '賃貸', buy: '売買', both: '賃貸・売買どちらも' };
+
+                const sections = [
+                    {
+                        title: 'お名前・ご連絡先',
+                        rows: [
+                            { label: 'お名前', value: csName.value.trim() },
+                            { label: 'ご連絡先', value: csContact.value.trim() },
+                            { label: 'ご記入日', value: csDate.value ? formatDate(csDate.value) : '' },
+                            { label: 'ご相談の種類', value: typeLabels[typeValue] || '賃貸・売買どちらも' }
+                        ]
+                    },
+                    {
+                        title: '共通の質問（賃貸・売買どちらも）',
+                        rows: [
+                            { label: '1. 今の住まいについて', value: document.getElementById('q1CurrentHome').value.trim() },
+                            { label: '2. お家での過ごし方', value: document.getElementById('q2HomeTime').value.trim() },
+                            { label: '3. ご家族・ペット', value: document.getElementById('q3FamilyPets').value.trim() },
+                            { label: '4. 大切な場所', value: document.getElementById('q4ImportantPlaces').value.trim() },
+                            { label: '5. これからの暮らし', value: document.getElementById('q5FutureLife').value.trim() },
+                            {
+                                label: '6. お家で一番大切にしたいこと',
+                                value: combineSelectionAndNote(
+                                    getCheckedValues('q6Priorities').join('、'),
+                                    document.getElementById('q6PriorityNote').value
+                                )
+                            },
+                            { label: '7. 引っ越しの不安', value: document.getElementById('q7Worries').value.trim() },
+                            { label: '8. ご自由にどうぞ', value: document.getElementById('q8FreeNote').value.trim() }
+                        ]
+                    }
+                ];
+
+                if (typeValue === 'rent' || typeValue === 'both') {
+                    sections.push({
+                        title: '賃貸のお客様向け',
+                        rows: [
+                            { label: 'ご希望の家賃（管理費込み）', value: document.getElementById('rentBudget').value.trim() },
+                            { label: '入居したい時期', value: document.getElementById('rentMoveIn').value.trim() },
+                            { label: '契約期間・住む予定の年数', value: document.getElementById('rentPeriod').value.trim() },
+                            { label: '敷金・礼金、初期費用で気になること', value: document.getElementById('rentInitialCost').value.trim() },
+                            {
+                                label: '駐車場の必要台数',
+                                value: combineSelectionAndNote(
+                                    getRadioValue('rentParking'),
+                                    document.getElementById('rentParkingNote').value
+                                )
+                            }
+                        ]
+                    });
+                }
+
+                if (typeValue === 'buy' || typeValue === 'both') {
+                    sections.push({
+                        title: '売買のお客様向け',
+                        rows: [
+                            { label: 'ご予算', value: document.getElementById('buyBudget').value.trim() },
+                            {
+                                label: '住宅ローン・頭金',
+                                value: combineSelectionAndNote(
+                                    getRadioValue('buyLoan'),
+                                    document.getElementById('buyDownPayment').value
+                                )
+                            },
+                            {
+                                label: '物件種別のご希望',
+                                value: combineSelectionAndNote(
+                                    getCheckedValues('buyPropertyTypes').join('、'),
+                                    document.getElementById('buyPropertyNote').value
+                                )
+                            },
+                            { label: 'いつ頃までに住み始めたいか', value: document.getElementById('buyMoveIn').value.trim() },
+                            {
+                                label: '今のお住まいの売却予定',
+                                value: combineSelectionAndNote(
+                                    getRadioValue('buySellCurrent'),
+                                    document.getElementById('buySellNote').value
+                                )
+                            },
+                            {
+                                label: 'リフォーム・リノベーション',
+                                value: combineSelectionAndNote(
+                                    getRadioValue('buyReform'),
+                                    document.getElementById('buyReformNote').value
+                                )
+                            }
+                        ]
+                    });
+                }
+
+                return { consultationType: typeValue, sections };
+            }
+
+            // 確認画面・完了画面のHTML描画
+            function renderSummaryHtml(payload) {
+                return payload.sections.map(sec => {
+                    const filledRows = sec.rows.filter(r => r.value !== '');
+                    const bodyHtml = filledRows.length > 0
+                        ? `<dl class="divide-y divide-gray-100">${filledRows.map(r => `
+                            <div class="py-3 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
+                                <dt class="text-xs font-bold text-gray-500">${escapeHtml(r.label)}</dt>
+                                <dd class="sm:col-span-2 text-sm text-gray-800 whitespace-pre-wrap break-words">${escapeHtml(r.value)}</dd>
+                            </div>
+                        `).join('')}</dl>`
+                        : `<p class="text-xs text-gray-400 py-2">ご記入なし</p>`;
+
+                    return `
+                        <div class="bg-gray-50/70 rounded-2xl p-4 md:p-5 border border-gray-100">
+                            <h4 class="text-sm font-bold text-gray-900 mb-2 flex items-center">
+                                <span class="w-1 h-4 bg-brand-orange rounded-full mr-2"></span>${escapeHtml(sec.title)}
+                            </h4>
+                            ${bodyHtml}
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // コピー用プレーンテキスト生成
+            function buildPlainTextSummary(payload) {
+                const lines = ['【お住まい相談シート（賃貸・売買）】', ''];
+                payload.sections.forEach(sec => {
+                    const filledRows = sec.rows.filter(r => r.value !== '');
+                    if (filledRows.length === 0) return;
+                    lines.push(`■ ${sec.title}`);
+                    filledRows.forEach(r => {
+                        lines.push(`・${r.label}：${r.value}`);
+                    });
+                    lines.push('');
+                });
+                return lines.join('\n').trim();
+            }
+
+            let lastSubmittedPayload = null;
+
+            // バリデーション（必須はお名前・ご連絡先のみ）
+            function validateForm() {
+                let valid = true;
+                const nameOk = csName.value.trim() !== '';
+                const contactOk = csContact.value.trim() !== '';
+
+                csNameError.classList.toggle('hidden', nameOk);
+                csName.classList.toggle('border-red-400', !nameOk);
+                if (!nameOk) valid = false;
+
+                csContactError.classList.toggle('hidden', contactOk);
+                csContact.classList.toggle('border-red-400', !contactOk);
+                if (!contactOk) valid = false;
+
+                if (!valid) {
+                    const firstErr = !nameOk ? csName : csContact;
+                    firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    firstErr.focus();
+                }
+                return valid;
+            }
+
+            csName.addEventListener('input', () => {
+                if (csName.value.trim()) {
+                    csNameError.classList.add('hidden');
+                    csName.classList.remove('border-red-400');
+                }
+            });
+            csContact.addEventListener('input', () => {
+                if (csContact.value.trim()) {
+                    csContactError.classList.add('hidden');
+                    csContact.classList.remove('border-red-400');
+                }
+            });
+
+            function openConfirmModal(payload) {
+                confirmModalBody.innerHTML = renderSummaryHtml(payload);
+                confirmModal.classList.remove('hidden');
+                confirmModal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+                if (window.lucide) lucide.createIcons();
+            }
+
+            function closeConfirmModal() {
+                confirmModal.classList.add('hidden');
+                confirmModal.classList.remove('flex');
+                document.body.style.overflow = '';
+            }
+
+            /**
+             * 将来 WordPress フォーム（Contact Form 7 / WPForms）や GAS と接続する際の差し替え口
+             */
+            function submitConsultationSheet(payload) {
+                return Promise.resolve({ ok: true, payload });
+            }
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (!validateForm()) return;
+                const payload = collectConsultationPayload();
+                lastSubmittedPayload = payload;
+                openConfirmModal(payload);
+            });
+
+            confirmModalCloseIcon.addEventListener('click', closeConfirmModal);
+            confirmBackBtn.addEventListener('click', closeConfirmModal);
+            confirmModal.addEventListener('click', (e) => {
+                if (e.target === confirmModal) closeConfirmModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !confirmModal.classList.contains('hidden')) {
+                    closeConfirmModal();
+                }
+            });
+
+            confirmSubmitBtn.addEventListener('click', () => {
+                if (!lastSubmittedPayload) return;
+                submitConsultationSheet(lastSubmittedPayload).then(() => {
+                    closeConfirmModal();
+                    completeSummaryBody.innerHTML = renderSummaryHtml(lastSubmittedPayload);
+                    form.classList.add('hidden');
+                    completeCard.classList.remove('hidden');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    if (window.lucide) lucide.createIcons();
+                });
+            });
+
+            resetFormBtn.addEventListener('click', () => {
+                if (!window.confirm('入力中の内容をすべてクリアしてもよろしいですか？')) return;
+                form.reset();
+                setTodayDate();
+                updateConsultationSections();
+                csNameError.classList.add('hidden');
+                csContactError.classList.add('hidden');
+                csName.classList.remove('border-red-400');
+                csContact.classList.remove('border-red-400');
+            });
+
+            copySummaryBtn.addEventListener('click', () => {
+                if (!lastSubmittedPayload) return;
+                const text = buildPlainTextSummary(lastSubmittedPayload);
+                const labelEl = copySummaryBtn.querySelector('span');
+                const onCopied = () => {
+                    labelEl.textContent = 'コピーしました！';
+                    setTimeout(() => { labelEl.textContent = '内容をコピー'; }, 2000);
+                };
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(onCopied).catch(() => {});
+                } else {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    onCopied();
+                }
+            });
+
+            printSummaryBtn.addEventListener('click', () => window.print());
+
+            newInputBtn.addEventListener('click', () => {
+                form.reset();
+                setTodayDate();
+                updateConsultationSections();
+                completeCard.classList.add('hidden');
+                form.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // お知らせ記事としての前後ナビ・関連記事を描画（記事ID: 9）
+            const thisArticle = fetchById(9);
+            if (thisArticle) {
+                const { newer, older } = getAdjacent(thisArticle.id);
+                const prevSlot = document.getElementById('prevArticleSlot');
+                const nextSlot = document.getElementById('nextArticleSlot');
+
+                if (newer) {
+                    prevSlot.innerHTML = `
+                        <a href="${getArticleUrl(newer)}" class="group block h-full bg-white rounded-2xl p-5 shadow-sm border border-gray-100 hover:border-brand-orange/40 hover:shadow-md transition">
+                            <span class="text-xs font-bold text-gray-400 group-hover:text-brand-orange transition flex items-center mb-1.5">
+                                <i data-lucide="chevron-left" class="w-4 h-4 mr-1"></i>新しいお知らせ
+                            </span>
+                            <p class="text-sm font-bold text-gray-800 group-hover:text-brand-orange transition line-clamp-2 leading-snug">${escapeHtml(newer.title)}</p>
+                        </a>
+                    `;
+                }
+
+                if (older) {
+                    nextSlot.innerHTML = `
+                        <a href="${getArticleUrl(older)}" class="group block h-full bg-white rounded-2xl p-5 shadow-sm border border-gray-100 hover:border-brand-orange/40 hover:shadow-md transition md:text-right">
+                            <span class="text-xs font-bold text-gray-400 group-hover:text-brand-orange transition flex items-center md:justify-end mb-1.5">
+                                以前のお知らせ<i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i>
+                            </span>
+                            <p class="text-sm font-bold text-gray-800 group-hover:text-brand-orange transition line-clamp-2 leading-snug">${escapeHtml(older.title)}</p>
+                        </a>
+                    `;
+                }
+
+                const relatedItems = getRelated(thisArticle, 3);
+                if (relatedItems.length > 0) {
+                    const relatedSection = document.getElementById('relatedNewsSection');
+                    const relatedGrid = document.getElementById('relatedNewsGrid');
+                    relatedGrid.innerHTML = relatedItems.map(rel => `
+                        <a href="${getArticleUrl(rel)}" class="group bg-white rounded-2xl p-5 shadow-sm border border-gray-100 hover:shadow-md hover:-translate-y-0.5 transition flex flex-col justify-between">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-1.5 mb-2.5">
+                                    <time class="text-xs text-gray-500 font-medium tabular-nums">${escapeHtml(formatDate(rel.date))}</time>
+                                    ${rel.tags.map(t => `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-orange-50 text-brand-orange">#${escapeHtml(t)}</span>`).join('')}
+                                </div>
+                                <h3 class="text-sm md:text-base font-bold text-gray-900 group-hover:text-brand-orange transition leading-snug line-clamp-2 mb-2">${escapeHtml(rel.title)}</h3>
+                                <p class="text-xs text-gray-600 line-clamp-2 leading-relaxed">${escapeHtml(rel.excerpt)}</p>
+                            </div>
+                            <span class="mt-4 inline-flex items-center text-xs font-bold text-brand-orange">
+                                記事を読む<i data-lucide="chevron-right" class="w-3.5 h-3.5 ml-0.5 group-hover:translate-x-0.5 transition-transform"></i>
+                            </span>
+                        </a>
+                    `).join('');
+                    relatedSection.classList.remove('hidden');
+                }
+            }
+
+            if (window.lucide) lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

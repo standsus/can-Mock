@@ -824,7 +824,7 @@
             /* -----------------------------------------------
                4. お知らせ機能（WordPress REST API 連携想定モック）
             ----------------------------------------------- */
-            const { escapeHtml, formatDate: formatNewsDate, fetchAll: fetchNewsItems } = window.CanNews;
+            const { escapeHtml, formatDate: formatNewsDate, fetchAll: fetchNewsItems, getArticleUrl } = window.CanNews;
 
             const newsAllItems = fetchNewsItems();
             const INITIAL_VISIBLE_COUNT = 5;
@@ -997,7 +997,7 @@
 
                 const visibleItems = filtered.slice(0, newsState.visibleCount);
                 newsList.innerHTML = visibleItems.map(item => {
-                    const detailUrl = `./news-detail.html?id=${encodeURIComponent(item.id)}`;
+                    const detailUrl = getArticleUrl(item);
                     const tagsHtml = item.tags.map(tag => {
                         const isSelected = newsState.selectedTag === tag;
                         const badgeClass = isSelected
@@ -1015,12 +1015,17 @@
                         ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider bg-brand-green text-white">NEW</span>`
                         : '';
 
+                    const formBadge = item.isFormArticle
+                        ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-orange-100 text-brand-orange"><i data-lucide="clipboard-list" class="w-3 h-3 mr-1"></i>相談フォーム</span>`
+                        : '';
+
                     return `
                         <article class="news-card relative group p-5 md:p-6 hover:bg-orange-50/30 transition flex items-center justify-between gap-4 news-item-animate">
                             <div class="flex-1 min-w-0">
                                 <div class="flex flex-wrap items-center gap-2 mb-2">
                                     <time class="text-xs md:text-sm font-medium text-gray-500 tabular-nums">${formatNewsDate(item.date)}</time>
                                     ${newBadge}
+                                    ${formBadge}
                                     <div class="flex flex-wrap gap-1.5">${tagsHtml}</div>
                                 </div>
                                 <h4 class="text-base md:text-lg font-bold text-gray-900 group-hover:text-brand-orange transition leading-snug">

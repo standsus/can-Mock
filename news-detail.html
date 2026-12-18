@@ -348,7 +348,7 @@
                 }
             });
 
-            const { escapeHtml, formatDate, fetchById, getAdjacent, getRelated } = window.CanNews;
+            const { escapeHtml, formatDate, fetchById, getAdjacent, getRelated, getArticleUrl } = window.CanNews;
 
             const params = new URLSearchParams(window.location.search);
             const rawId = params.get('id');
@@ -363,6 +363,11 @@
                 breadcrumbTitle.textContent = '記事が見つかりません';
                 notFoundContainer.classList.remove('hidden');
                 if (window.lucide) lucide.createIcons();
+                return;
+            }
+
+            if (article.customUrl) {
+                window.location.replace(article.customUrl);
                 return;
             }
 
@@ -432,7 +437,7 @@
 
             if (newer) {
                 prevSlot.innerHTML = `
-                    <a href="./news-detail.html?id=${newer.id}" class="group block h-full bg-white rounded-2xl p-5 shadow-sm border border-gray-100 hover:border-brand-orange/40 hover:shadow-md transition">
+                    <a href="${getArticleUrl(newer)}" class="group block h-full bg-white rounded-2xl p-5 shadow-sm border border-gray-100 hover:border-brand-orange/40 hover:shadow-md transition">
                         <span class="text-xs font-bold text-gray-400 group-hover:text-brand-orange transition flex items-center mb-1.5">
                             <i data-lucide="chevron-left" class="w-4 h-4 mr-1"></i>新しいお知らせ
                         </span>
@@ -443,7 +448,7 @@
 
             if (older) {
                 nextSlot.innerHTML = `
-                    <a href="./news-detail.html?id=${older.id}" class="group block h-full bg-white rounded-2xl p-5 shadow-sm border border-gray-100 hover:border-brand-orange/40 hover:shadow-md transition md:text-right">
+                    <a href="${getArticleUrl(older)}" class="group block h-full bg-white rounded-2xl p-5 shadow-sm border border-gray-100 hover:border-brand-orange/40 hover:shadow-md transition md:text-right">
                         <span class="text-xs font-bold text-gray-400 group-hover:text-brand-orange transition flex items-center md:justify-end mb-1.5">
                             以前のお知らせ<i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i>
                         </span>
@@ -458,7 +463,7 @@
                 const relatedSection = document.getElementById('relatedNewsSection');
                 const relatedGrid = document.getElementById('relatedNewsGrid');
                 relatedGrid.innerHTML = relatedItems.map(rel => `
-                    <a href="./news-detail.html?id=${rel.id}" class="group bg-white rounded-2xl p-5 shadow-sm border border-gray-100 hover:shadow-md hover:-translate-y-0.5 transition flex flex-col justify-between">
+                    <a href="${getArticleUrl(rel)}" class="group bg-white rounded-2xl p-5 shadow-sm border border-gray-100 hover:shadow-md hover:-translate-y-0.5 transition flex flex-col justify-between">
                         <div>
                             <div class="flex flex-wrap items-center gap-1.5 mb-2.5">
                                 <time class="text-xs text-gray-500 font-medium tabular-nums">${escapeHtml(formatDate(rel.date))}</time>

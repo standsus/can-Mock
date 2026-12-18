@@ -10,6 +10,19 @@
 
     const NEWS_MOCK_DATA = [
         {
+            id: 9,
+            date: '2026-12-18',
+            title: 'お住まい相談シート（賃貸・売買）',
+            tags: ['不動産', 'お知らせ'],
+            excerpt: 'あなたにぴったりのお家を一緒に見つけるために、今の暮らしやこれからのことを教えてください。書ける範囲で大丈夫です。',
+            customUrl: './consultation-sheet.html',
+            isFormArticle: true,
+            isNew: true,
+            content: [
+                'あなたにぴったりのお家を一緒に見つけるために、今の暮らしやこれからのことを教えてください。書ける範囲で大丈夫です。'
+            ]
+        },
+        {
             id: 1,
             date: '2026-12-10',
             title: '年末年始の休業日のお知らせ',
@@ -232,6 +245,11 @@
             .map(entry => entry.item);
     }
 
+    function getArticleUrl(item) {
+        if (item && item.customUrl) return item.customUrl;
+        return `./news-detail.html?id=${encodeURIComponent(item.id)}`;
+    }
+
     global.CanNews = {
         NEWS_MOCK_DATA: NEWS_MOCK_DATA,
         escapeHtml: escapeHtml,
@@ -239,6 +257,7 @@
         fetchAll: fetchAll,
         fetchById: fetchById,
         getAdjacent: getAdjacent,
-        getRelated: getRelated
+        getRelated: getRelated,
+        getArticleUrl: getArticleUrl
     };
 })(window);
